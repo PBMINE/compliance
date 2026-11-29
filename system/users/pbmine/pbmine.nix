@@ -71,6 +71,7 @@ in {
     xwayland-satellite-unstable
     sdl3.lib
     arduino-ide
+    heimdall-gui
     spotify
   ];
 
@@ -80,6 +81,11 @@ in {
     settings = {
       line_break.disabled = true;
     };
+  };
+
+  programs.davinci-resolve-studio = {
+    enable = true;
+    gpu = "none";
   };
 
   # Home manage BTOP

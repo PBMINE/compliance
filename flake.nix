@@ -48,8 +48,13 @@
       inputs.quickshell.follows = "quickshell";
     };
 
-    users-secrets = {
-      url = "path:/home/pbmine/secret-modules";
+    users = {
+      url = "path:/home/pbmine/priv-modules/users";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    apps = {
+      url = "path:/home/pbmine/priv-modules/apps";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -72,7 +77,8 @@
     nixcord,
     nix-flatpak,
     niri,
-    users-secrets,
+    users,
+    apps,
     matugen,
     bootvine,
     ...
@@ -87,7 +93,7 @@
         niri.nixosModules.niri
         nix-flatpak.nixosModules.nix-flatpak
         bootvine.nixosModules.default
-        users-secrets.nixosModules.secret-user
+        users.nixosModules.secret-user
         {
           nixpkgs.overlays = [
             inputs.niri.overlays.niri
@@ -117,6 +123,7 @@
                 nix-flatpak.homeManagerModules.nix-flatpak
                 nvf.homeModules.default
                 matugen.nixosModules.default
+                apps.homeManagerModules.davinci-resolve-studio
                 ./system/users/pbmine/pbmine.nix
               ];
             };

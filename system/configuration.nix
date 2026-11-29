@@ -195,6 +195,8 @@
     ];
     sessionVariables = {
       SDL_VIDEO_DRIVER = "wayland"; # Make minecraft USED wayland since niri dont advert the fifo-v1 yet :(
+      RUSTICL_ENABLE = "radeonsi";
+      RUSTICL_FEATURES = "fp64";
     };
   };
   system.stateVersion = "26.11";
