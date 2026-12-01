@@ -73,6 +73,7 @@ in {
     arduino-ide
     heimdall-gui
     spotify
+    virt-viewer
   ];
 
   # Stylish Prompt
