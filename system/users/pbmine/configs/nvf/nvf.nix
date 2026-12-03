@@ -66,16 +66,17 @@ in {
       "matugen.nvim" = {
         package =
           (pkgs.fetchFromGitHub {
-            owner = "Senal-D-A-Gunaratna";
+            owner = "PBMINE";
             repo = "matugen.nvim";
             rev = "main";
-            hash = "sha256-U0CObdREGvd/Z4Bi8dDlf5mm/Mw/2F7dTxIP+86ajOs=";
+            hash = "sha256-t7y+h/RvVIvTUhkzoClHiAY56dMu6c7S2Pqn1hOIiOQ=";
           }).overrideAttrs (oldAttrs: {
             pname = "matugen.nvim";
           });
         setupModule = "matugen";
         setupOpts = {
           palette_path = "~/.config/matugen/themes/nvim-colors.json";
+          transparent = true;
         };
       };
 
