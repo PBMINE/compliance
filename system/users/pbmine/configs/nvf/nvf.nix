@@ -69,7 +69,7 @@ in {
             owner = "PBMINE";
             repo = "matugen.nvim";
             rev = "main";
-            hash = "sha256-t7y+h/RvVIvTUhkzoClHiAY56dMu6c7S2Pqn1hOIiOQ=";
+            hash = "sha256-fmjZbQvGTLYVHQioitBTFXY7uugwyrbXdKWYgnOObHY=";
           }).overrideAttrs (oldAttrs: {
             pname = "matugen.nvim";
           });
