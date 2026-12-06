@@ -167,6 +167,14 @@
   # Enable PAM for swaylock to work (Will be removed soon)
   security.pam.services.swaylock = {};
 
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "weekly";
+    fileSystems = ["/"];
+  };
+
+  services.fstrim.enable = true;
+
   # Programs require for home to work
   programs.niri = {
     enable = true;
