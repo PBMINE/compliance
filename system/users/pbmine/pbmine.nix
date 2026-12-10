@@ -66,6 +66,8 @@ in {
     android-tools
     opencode
     rust-analyzer
+    # A Experimential roblox client
+    inputs.quadra-roblox.packages.${pkgs.stdenv.hostPlatform.system}.quadra
     bluetui
     inputs.matugen.packages.${pkgs.stdenv.hostPlatform.system}.default
     xwayland-satellite-unstable

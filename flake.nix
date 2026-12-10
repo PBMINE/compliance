@@ -67,6 +67,11 @@
       url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    quadra-roblox = {
+      url = "github:/QuadraHQ/Quadra";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -81,6 +86,7 @@
     apps,
     matugen,
     bootvine,
+    quadra-roblox,
     ...
   } @ inputs: {
     formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
