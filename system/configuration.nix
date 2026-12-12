@@ -127,13 +127,6 @@
     ];
   };
 
-  # Location service declaration...?
-  location.provider = "geoclue2";
-
-  services.geoclue2 = {
-    enable = true;
-  };
-
   # Global Services!
   services.bootvine.enable = true;
 
