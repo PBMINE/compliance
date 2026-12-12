@@ -90,6 +90,11 @@
     };
   };
 
+  mesa-git = {
+    enable = true;
+    drivers = ["amd"];
+  };
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
