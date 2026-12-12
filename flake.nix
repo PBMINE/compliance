@@ -72,11 +72,6 @@
       url = "github:/QuadraHQ/Quadra";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    mesa-git = {
-      url = "github:Daaboulex/mesa-git-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = {
@@ -92,7 +87,6 @@
     matugen,
     bootvine,
     quadra-roblox,
-    mesa-git,
     ...
   } @ inputs: {
     formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
@@ -106,10 +100,8 @@
         nix-flatpak.nixosModules.nix-flatpak
         bootvine.nixosModules.default
         users.nixosModules.secret-user
-        mesa-git.nixosModules.default
         {
           nixpkgs.overlays = [
-            inputs.mesa-git.overlays.default
             inputs.niri.overlays.niri
 
             # TO override the compling error on rojo
