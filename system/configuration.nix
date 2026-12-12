@@ -145,10 +145,6 @@
     defaultSession = "niri";
   };
 
-  # Enable Keyring
-
-  services.gnome.gnome-keyring.enable = true;
-
   # Flatpak for specfic app
   services.flatpak = {
     enable = true;
@@ -172,7 +168,7 @@
   security.pam.services.swaylock = {};
 
   # For keyring
-  security.pam.services.sddm.enableGnomeKeyring = true;
+  security.pam.services.sddm-autologin.enableGnomeKeyring = true;
 
   services.btrfs.autoScrub = {
     enable = true;
