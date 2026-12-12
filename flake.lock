@@ -864,8 +864,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1797054776,
-        "narHash": "sha256-c7mvlgCciSGGGdqhUXiiwKdRM3PZhEzSUZuM/bkBFho=",
+        "lastModified": 1797055086,
+        "narHash": "sha256-KcaL7eCH+KuJRjEcrScesbmWBkcyPpvxJVaQClCZm6c=",
         "path": "/home/pbmine/priv-modules/users",
         "type": "path"
       },
