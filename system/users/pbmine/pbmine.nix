@@ -1,14 +1,11 @@
 {
   pkgs,
-  inputs,
   lib,
   config,
   ...
-}:
-let
+}: let
   makeSymlink = path: config.lib.file.mkOutOfStoreSymlink path;
-in
-{
+in {
   home = {
     username = "pbmine";
     homeDirectory = "/home/pbmine";
@@ -92,7 +89,7 @@ in
   programs.btop.enable = true;
 
   # A Window Manager
-  programs.niri = import ./configs/niri/niri.nix { inherit pkgs lib; };
+  programs.niri = import ./configs/niri/niri.nix {inherit pkgs lib;};
 
   # A wallpaper services
   services.awww.enable = true;
@@ -117,7 +114,7 @@ in
   programs.nvf = {
     enable = true;
     # Import the settings instead of writing down here!
-    settings = import ./configs/nvf/nvf.nix { inherit pkgs inputs; };
+    settings = import ./configs/nvf/nvf.nix {inherit pkgs;};
   };
 
   # Enable quickshell

@@ -84,18 +84,12 @@
     home-manager,
     disko,
     nvf,
+    niri,
     nixcord,
     nix-flatpak,
-    niri,
     users,
     apps,
-    matugen,
     bootvine,
-    quadra-roblox,
-    rs-pug,
-    quickshell,
-    qml-niri,
-    qml-language-server,
     ...
   } @ inputs: {
     formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
@@ -122,7 +116,6 @@
                 nixcord.homeModules.nixcord
                 nix-flatpak.homeManagerModules.nix-flatpak
                 nvf.homeModules.default
-                matugen.nixosModules.default
                 apps.homeManagerModules.davinci-resolve-studio
                 ./system/users/pbmine/pbmine.nix
               ];
