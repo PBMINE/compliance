@@ -159,6 +159,10 @@ in
     };
   };
 
+  programs.yazi = {
+    enable = true;
+  };
+
   # For matugen instant use, Only flake version of the package are used
 
   xdg.configFile = lib.mkMerge [

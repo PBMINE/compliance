@@ -1,24 +1,8 @@
 {
-  inputs,
   pkgs,
   ...
 }:
-let
-  luau-lsp-latest = pkgs.luau-lsp.overrideAttrs (oldAttrs: {
-    version = "1.70.1";
-    src = pkgs.fetchFromGitHub {
-      owner = "JohnnyMorganz";
-      repo = "luau-lsp";
-      rev = "0de6a18a0259de9596264e925c1bb4e12ad754e8";
-      fetchSubmodules = true;
-      hash = "sha256-MB4wTEtaXlKEE/vOE8zRSbPenuvuoAu1v0T5rypRuuM=";
-    };
 
-    nativeBuildInputs = (oldAttrs.nativeBuildInputs or [ ]) ++ [
-      pkgs.python3
-    ];
-  });
-in
 {
   vim = {
     statusline.lualine.enable = true;
@@ -35,12 +19,12 @@ in
 
     tabline.nvimBufferline.enable = true;
 
-    extraPackages = [
-      inputs.qml-language-server.packages.${pkgs.stdenv.hostPlatform.system}.default
+    extraPackages = with pkgs; [
+      qml-language-server
       luau-lsp-latest
-      pkgs.rojo
-      pkgs.imagemagick
-      pkgs.ghostscript
+      rojo
+      imagemagick
+      ghostscript
     ];
 
     lsp = {
@@ -203,9 +187,6 @@ in
       enableFormat = true;
       nix = {
         enable = true;
-        format.type = [
-          "nixfmt-rs"
-        ];
         lsp.servers = [ "nixd" ];
       };
       markdown.enable = true;

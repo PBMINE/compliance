@@ -186,7 +186,7 @@ PanelWindow {
                         Text {
                                 id: clock
 
-                                text: Qt.formatDateTime(new Date(), "MMMM dd  HH:mm")
+                                text: Qt.formatDateTime(new Date(), "dddd HH:MM")
                                 color: root.foregroundColor
 
                                 Layout.rightMargin: 10
@@ -204,7 +204,7 @@ PanelWindow {
                                         repeat: true
 
                                         onTriggered: {
-                                                clock.text = Qt.formatDateTime(new Date(), "MMMM dd  HH:mm");
+                                                clock.text = Qt.formatDateTime(new Date(), "dddd HH:MM");
                                         }
                                 }
                         }
