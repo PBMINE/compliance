@@ -622,15 +622,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1797150656,
-        "narHash": "sha256-L1dzHp/s+Mtf2Bd28KShFc1X7HnuSWvVj4pUIBG3dus=",
-        "owner": "PBMINE",
+        "lastModified": 1797176133,
+        "narHash": "sha256-ziYjqxCnsuUFKtTLkNpignwG05L7A/thEK0WDOh9ah8=",
+        "owner": "JustRoccat",
         "repo": "rs-pug",
-        "rev": "9d2989e23d622599ba1ed862c1363d2a61b5abaa",
+        "rev": "764da25a3350b8e7e1a8c29c2066be1bcd29c708",
         "type": "github"
       },
       "original": {
-        "owner": "PBMINE",
+        "owner": "JustRoccat",
         "repo": "rs-pug",
         "type": "github"
       }

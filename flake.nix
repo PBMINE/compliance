@@ -74,7 +74,7 @@
     };
 
     rs-pug = {
-      url = "github:/PBMINE/rs-pug";
+      url = "github:JustRoccat/rs-pug";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
