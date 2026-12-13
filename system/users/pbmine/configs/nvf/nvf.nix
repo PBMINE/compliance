@@ -2,7 +2,8 @@
   inputs,
   pkgs,
   ...
-}: let
+}:
+let
   luau-lsp-latest = pkgs.luau-lsp.overrideAttrs (oldAttrs: {
     version = "1.70.1";
     src = pkgs.fetchFromGitHub {
@@ -13,13 +14,12 @@
       hash = "sha256-MB4wTEtaXlKEE/vOE8zRSbPenuvuoAu1v0T5rypRuuM=";
     };
 
-    nativeBuildInputs =
-      (oldAttrs.nativeBuildInputs or [])
-      ++ [
-        pkgs.python3
-      ];
+    nativeBuildInputs = (oldAttrs.nativeBuildInputs or [ ]) ++ [
+      pkgs.python3
+    ];
   });
-in {
+in
+{
   vim = {
     statusline.lualine.enable = true;
     telescope.enable = true;
@@ -49,9 +49,13 @@ in {
       lightbulb.enable = true;
       servers = {
         qml-language-server = {
-          cmd = ["qml-language-server"];
-          filetypes = ["qml"];
-          root_markers = ["qmldir" "shell.qml" ".git"];
+          cmd = [ "qml-language-server" ];
+          filetypes = [ "qml" ];
+          root_markers = [
+            "qmldir"
+            "shell.qml"
+            ".git"
+          ];
         };
       };
     };
@@ -70,9 +74,10 @@ in {
             repo = "matugen.nvim";
             rev = "main";
             hash = "sha256-fmjZbQvGTLYVHQioitBTFXY7uugwyrbXdKWYgnOObHY=";
-          }).overrideAttrs (oldAttrs: {
-            pname = "matugen.nvim";
-          });
+          }).overrideAttrs
+            (oldAttrs: {
+              pname = "matugen.nvim";
+            });
         setupModule = "matugen";
         setupOpts = {
           palette_path = "~/.config/matugen/themes/nvim-colors.json";
@@ -145,12 +150,13 @@ in {
             repo = "rojo.nvim";
             rev = "main";
             hash = "sha256-gg/i2pTkSgK9B6lqSu3iumKF6ETRfJLS1rF9IkSSndI=";
-          }).overrideAttrs (oldAttrs: {
-            pname = "rojo.nvim";
-          });
+          }).overrideAttrs
+            (oldAttrs: {
+              pname = "rojo.nvim";
+            });
 
         setupModule = "rojo";
-        setupOpts = {};
+        setupOpts = { };
       };
     };
 
@@ -195,7 +201,13 @@ in {
     languages = {
       enableTreesitter = true;
       enableFormat = true;
-      nix.enable = true;
+      nix = {
+        enable = true;
+        format.type = [
+          "nixfmt-rs"
+        ];
+        lsp.servers = [ "nixd" ];
+      };
       markdown.enable = true;
       zig.enable = true;
       qml = {

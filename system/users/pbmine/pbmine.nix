@@ -4,16 +4,11 @@
   lib,
   config,
   ...
-}: let
-  customQuickshell = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default.withModules [
-    inputs.qml-niri.packages.${pkgs.stdenv.hostPlatform.system}.default
-    pkgs.kdePackages.qt5compat
-    pkgs.kdePackages.qtmultimedia
-    pkgs.kdePackages.qtimageformats
-    pkgs.kdePackages.qtsvg
-  ];
+}:
+let
   makeSymlink = path: config.lib.file.mkOutOfStoreSymlink path;
-in {
+in
+{
   home = {
     username = "pbmine";
     homeDirectory = "/home/pbmine";
@@ -67,10 +62,11 @@ in {
     opencode
     rust-analyzer
     # A Experimential roblox client
-    inputs.quadra-roblox.packages.${pkgs.stdenv.hostPlatform.system}.quadra
+    quadra
     bluetui
-    inputs.matugen.packages.${pkgs.stdenv.hostPlatform.system}.default
+    matugen
     xwayland-satellite-unstable
+    rs-pug
     sdl3.lib
     arduino-ide
     heimdall-gui
@@ -96,7 +92,7 @@ in {
   programs.btop.enable = true;
 
   # A Window Manager
-  programs.niri = import ./configs/niri/niri.nix {inherit pkgs lib;};
+  programs.niri = import ./configs/niri/niri.nix { inherit pkgs lib; };
 
   # A wallpaper services
   services.awww.enable = true;
@@ -121,13 +117,12 @@ in {
   programs.nvf = {
     enable = true;
     # Import the settings instead of writing down here!
-    settings = import ./configs/nvf/nvf.nix {inherit pkgs inputs;};
+    settings = import ./configs/nvf/nvf.nix { inherit pkgs inputs; };
   };
 
   # Enable quickshell
   programs.quickshell = {
     enable = true;
-    package = customQuickshell;
     # configs = {
     # "shell.qml" = ./configs/quickshell/shell.qml;
     #"Colors.qml" = ./configs/quickshell/Colors.qml;

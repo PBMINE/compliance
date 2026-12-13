@@ -72,70 +72,106 @@
       url = "github:/QuadraHQ/Quadra";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    rs-pug = {
+      url = "github:/PBMINE/rs-pug";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
-  outputs = {
-    nixpkgs,
-    home-manager,
-    disko,
-    nvf,
-    nixcord,
-    nix-flatpak,
-    niri,
-    users,
-    apps,
-    matugen,
-    bootvine,
-    quadra-roblox,
-    ...
-  } @ inputs: {
-    formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
-    nixosConfigurations.phuckpad = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = {inherit inputs;};
-      modules = [
-        ./system/configuration.nix
-        disko.nixosModules.disko
-        niri.nixosModules.niri
-        nix-flatpak.nixosModules.nix-flatpak
-        bootvine.nixosModules.default
-        users.nixosModules.secret-user
-        {
-          nixpkgs.overlays = [
-            inputs.niri.overlays.niri
+  outputs =
+    {
+      nixpkgs,
+      home-manager,
+      disko,
+      nvf,
+      nixcord,
+      nix-flatpak,
+      niri,
+      users,
+      apps,
+      matugen,
+      bootvine,
+      quadra-roblox,
+      rs-pug,
+      quickshell,
+      qml-niri,
+      ...
+    }@inputs:
+    {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+      nixosConfigurations.phuckpad = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./system/configuration.nix
+          disko.nixosModules.disko
+          niri.nixosModules.niri
+          nix-flatpak.nixosModules.nix-flatpak
+          bootvine.nixosModules.default
+          users.nixosModules.secret-user
+          {
+            nixpkgs.overlays = [
+              inputs.niri.overlays.niri
+              inputs.rs-pug.overlays.rs-pug
+              (
+                final: prev:
+                let
+                  system = prev.stdenv.hostPlatform.system;
+                  baseQuickshell = quickshell.packages.${system}.default;
+                  qmlNiri = qml-niri.packages.${system}.default;
+                in
+                {
+                  quickshell = baseQuickshell.withModules (
+                    [ qmlNiri ]
+                    ++ (with final.kdePackages; [
+                      qt5compat
+                      qtmultimedia
+                      qtimageformats
+                      qtsvg
+                    ])
+                  );
+                }
+              )
 
-            # TO override the compling error on rojo
-            (final: prev: {
-              rojo = prev.rojo.overrideAttrs (old: {
-                buildInputs =
-                  (old.buildInputs or [])
-                  ++ [
+              (final: prev: {
+                quadra = quadra-roblox.packages.${prev.stdenv.hostPlatform.system}.quadra;
+              })
+
+              (final: prev: {
+                matugen = matugen.packages.${prev.stdenv.hostPlatform.system}.default;
+              })
+              # TO override the compling error on rojo
+              (final: prev: {
+                rojo = prev.rojo.overrideAttrs (old: {
+                  buildInputs = (old.buildInputs or [ ]) ++ [
                     final.zstd
                   ];
-              });
-            })
-          ];
-        }
-        home-manager.nixosModules.home-manager
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "backup";
-            extraSpecialArgs = {inherit inputs;};
-            users.pbmine = {
-              imports = [
-                nixcord.homeModules.nixcord
-                nix-flatpak.homeManagerModules.nix-flatpak
-                nvf.homeModules.default
-                matugen.nixosModules.default
-                apps.homeManagerModules.davinci-resolve-studio
-                ./system/users/pbmine/pbmine.nix
-              ];
+                });
+              })
+            ];
+          }
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "backup";
+              extraSpecialArgs = { inherit inputs; };
+              users.pbmine = {
+                imports = [
+                  nixcord.homeModules.nixcord
+                  nix-flatpak.homeManagerModules.nix-flatpak
+                  nvf.homeModules.default
+                  matugen.nixosModules.default
+                  apps.homeManagerModules.davinci-resolve-studio
+                  ./system/users/pbmine/pbmine.nix
+                ];
+              };
             };
-          };
-        }
-      ];
+          }
+        ];
+      };
     };
-  };
 }

@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   imports = [
     ./hardware/hardware-configuration.nix
     ./disko/disk-config.nix
@@ -47,13 +47,16 @@
 
   # Bootloader Stuff + Kernel
 
-  boot.kernelParams = ["drm.panic_screen=qr_code"];
+  boot.kernelParams = [ "drm.panic_screen=qr_code" ];
 
   # Set NixOS to use Bleeding Edge kernel (eg rc.1,rc.2)
   boot.kernelPackages = pkgs.linuxPackages_testing;
 
   #  move stuff from machine genarate hardware config
-  boot.kernelModules = ["uinput" "ntsync"];
+  boot.kernelModules = [
+    "uinput"
+    "ntsync"
+  ];
 
   boot.loader.grub = {
     enable = true;
@@ -165,14 +168,14 @@
   };
 
   # Enable PAM for swaylock to work (Will be removed soon)
-  security.pam.services.swaylock = {};
+  security.pam.services.swaylock = { };
 
   # For keyring
   security.pam.services.sddm-autologin.enableGnomeKeyring = true;
 
   services.btrfs.autoScrub = {
     enable = true;
-    fileSystems = ["/"];
+    fileSystems = [ "/" ];
   };
 
   services.fstrim.enable = true;
