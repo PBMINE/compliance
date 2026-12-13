@@ -114,7 +114,7 @@
           {
             nixpkgs.overlays = [
               inputs.niri.overlays.niri
-              inputs.rs-pug.overlays.rs-pug
+              inputs.rs-pug.overlays.default
               (
                 final: prev:
                 let
@@ -136,7 +136,7 @@
               )
 
               (final: prev: {
-                quadra = quadra-roblox.packages.${prev.stdenv.hostPlatform.system}.quadra;
+                quadra = quadra-roblox.packages.${prev.stdenv.hostPlatform.system}.default;
               })
 
               (final: prev: {
