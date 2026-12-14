@@ -89,13 +89,13 @@ in {
   programs.btop.enable = true;
 
   # A Window Manager
-  programs.niri = import ./configs/niri/niri.nix {inherit pkgs lib;};
+  programs.niri = import ./configs/niri {inherit pkgs lib;};
 
   # A wallpaper services
   services.awww.enable = true;
 
   # Declare Flatpak from modules
-  services.flatpak = import ./configs/flatpak/flatpak.nix;
+  services.flatpak = import ./configs/flatpak;
 
   # Disk Mounting
   services.udiskie.enable = true;
@@ -114,7 +114,7 @@ in {
   programs.nvf = {
     enable = true;
     # Import the settings instead of writing down here!
-    settings = import ./configs/nvf/nvf.nix {inherit pkgs;};
+    settings = import ./configs/nvf {inherit pkgs;};
   };
 
   # Enable quickshell
@@ -126,7 +126,7 @@ in {
     #};
   };
 
-  programs.nixcord = import ./configs/nixcord/nixcord.nix;
+  programs.nixcord = import ./configs/nixcord;
 
   # a bunch of programs for user
   programs.git.enable = true;
@@ -144,7 +144,7 @@ in {
   programs.ghostty = {
     enable = true;
     installVimSyntax = true;
-    settings = import ./configs/ghostty/ghostty.nix;
+    settings = import ./configs/ghostty;
   };
 
   programs.fuzzel = {

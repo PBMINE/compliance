@@ -27,7 +27,7 @@ PanelWindow {
                 radius: panel.radius
         }
 
-        implicitWidth: 800
+        implicitWidth: 1024
         implicitHeight: 47
 
         property color surfaceColor: Qt.alpha(Theme.Matugen.md3.surface, 0.85)
@@ -186,7 +186,7 @@ PanelWindow {
                         Text {
                                 id: clock
 
-                                text: Qt.formatDateTime(new Date(), "dddd HH:MM")
+                                text: Qt.formatDateTime(new Date(), "dddd hh:mm")
                                 color: root.foregroundColor
 
                                 Layout.rightMargin: 10
@@ -204,7 +204,7 @@ PanelWindow {
                                         repeat: true
 
                                         onTriggered: {
-                                                clock.text = Qt.formatDateTime(new Date(), "dddd HH:MM");
+                                                clock.text = Qt.formatDateTime(new Date(), "dddd hh:mm");
                                         }
                                 }
                         }

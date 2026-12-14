@@ -69,7 +69,7 @@
     };
 
     quadra-roblox = {
-      url = "github:/QuadraHQ/Quadra";
+      url = "github:QuadraHQ/Quadra";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -98,7 +98,7 @@
       specialArgs = {inherit inputs;};
       modules = [
         ./system/configuration.nix
-        ./overlays/overlays.nix
+        ./overlays
         disko.nixosModules.disko
         niri.nixosModules.niri
         nix-flatpak.nixosModules.nix-flatpak
