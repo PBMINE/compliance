@@ -1,9 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-
-{
+{pkgs, ...}: {
   vim = {
     statusline.lualine.enable = true;
     telescope.enable = true;
@@ -33,8 +28,8 @@
       lightbulb.enable = true;
       servers = {
         qml-language-server = {
-          cmd = [ "qml-language-server" ];
-          filetypes = [ "qml" ];
+          cmd = ["qml-language-server"];
+          filetypes = ["qml"];
           root_markers = [
             "qmldir"
             "shell.qml"
@@ -52,16 +47,7 @@
 
     lazy.plugins = {
       "matugen.nvim" = {
-        package =
-          (pkgs.fetchFromGitHub {
-            owner = "PBMINE";
-            repo = "matugen.nvim";
-            rev = "main";
-            hash = "sha256-fmjZbQvGTLYVHQioitBTFXY7uugwyrbXdKWYgnOObHY=";
-          }).overrideAttrs
-            (oldAttrs: {
-              pname = "matugen.nvim";
-            });
+        package = pkgs.vimPlugins.matugen-nvim;
         setupModule = "matugen";
         setupOpts = {
           palette_path = "~/.config/matugen/themes/nvim-colors.json";
@@ -87,60 +73,14 @@
             include_non_scripts = true;
             sourcemap_file = "sourcemap.json";
           };
-          fflags = {
-            enable_by_default = true;
-
-            enable_new_solver = true;
-
-            sync = true;
-
-            override = {
-              LuauExperimentalIfLocalSyntax = true;
-              LuauExperimentalIfLocalAnalysis = true;
-
-              LuauExperimentalWhileLocalSyntax = true;
-              LuauExperimentalWhileLocalAnalysis = true;
-
-              LuauExportValueSyntax = true;
-              LuauExportValueTypecheck = true;
-              LuauExportAnnotationBinding = true;
-              LuauExportTypecheckTypepacks = true;
-              LuauCyclicRequireTypeInference = true;
-              LuauCyclicRequireTopLevelAccessError = true;
-              LuauExportedTypesParticipateInScc = true;
-              LuauOptimizeExportTable = true;
-
-              LuauCoroutineFinally = true;
-              LuauCoroutineFinallyAnalysis = true;
-
-              DebugLuauUserDefinedClassesRuntime = true;
-              DebugLuauUserDefinedClasses = true;
-              LuauAllowGlobalDeclarationToBeCalledClass = true;
-
-              LuauUseExplicitTypeArgsInGenerics = true;
-              LuauAutocompleteIfSlurpsCond = true;
-              LuauAutocompleteDotMethodConversion = true;
-              LuauRefactorAutocompleteAncestry = true;
-              LuauFindFullAncestryLooksIntoTypePacks = true;
-            };
-          };
+          fflags = import ./luau-lsp/fflags.nix;
         };
       };
 
       "rojo.nvim" = {
-        package =
-          (pkgs.fetchFromGitHub {
-            owner = "ShouxTech";
-            repo = "rojo.nvim";
-            rev = "main";
-            hash = "sha256-gg/i2pTkSgK9B6lqSu3iumKF6ETRfJLS1rF9IkSSndI=";
-          }).overrideAttrs
-            (oldAttrs: {
-              pname = "rojo.nvim";
-            });
-
+        package = pkgs.vimPlugins.rojo-nvim;
         setupModule = "rojo";
-        setupOpts = { };
+        setupOpts = {};
       };
     };
 
@@ -187,7 +127,7 @@
       enableFormat = true;
       nix = {
         enable = true;
-        lsp.servers = [ "nixd" ];
+        lsp.servers = ["nixd"];
       };
       markdown.enable = true;
       zig.enable = true;

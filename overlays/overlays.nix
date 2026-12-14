@@ -46,6 +46,8 @@
               prev.python3
             ];
         });
+
+        vimPlugins = prev.vimPlugins // (prev.callPackage ../packages/packages.nix {});
       }
     )
   ];
