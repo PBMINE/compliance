@@ -1,11 +1,16 @@
 {
   pkgs,
   lib,
-  config,
   ...
-}: let
-  makeSymlink = path: config.lib.file.mkOutOfStoreSymlink path;
-in {
+}: {
+  imports = let
+    byName = lib.filesystem.listFilesRecursive ./configs/by-name;
+    byType =
+      builtins.filter (path: baseNameOf path == "default.nix")
+      (lib.filesystem.listFilesRecursive ./configs/by-type);
+  in
+    byName ++ byType;
+
   home = {
     username = "pbmine";
     homeDirectory = "/home/pbmine";
@@ -18,14 +23,13 @@ in {
       size = 24;
     };
 
-    # Global Shell intergration
-
+    # Global Shell integration
     shell = {
       enableFishIntegration = true;
     };
   };
 
-  # GTK Setting duh
+  # GTK Settings
   gtk = {
     enable = true;
     theme = {
@@ -48,7 +52,7 @@ in {
     };
   };
 
-  # A packages that doesnt required for home to manage it
+  # Packages that don't require Home Manager modules
   home.packages = with pkgs; [
     pwvucontrol
     pfetch-rs
@@ -58,7 +62,7 @@ in {
     android-tools
     opencode
     rust-analyzer
-    # A Experimential roblox client
+    # Experimental Roblox client
     quadra
     bluetui
     matugen
@@ -72,7 +76,6 @@ in {
     virt-viewer
   ];
 
-  # Stylish Prompt
   programs.starship = {
     enable = true;
     settings = {
@@ -85,25 +88,18 @@ in {
     gpu = "none";
   };
 
-  # Home manage BTOP
   programs.btop.enable = true;
 
-  # A Window Manager
-  programs.niri = import ./configs/niri {inherit pkgs lib;};
-
-  # A wallpaper services
+  # Wallpaper service
   services.awww.enable = true;
 
-  # Declare Flatpak from modules
-  services.flatpak = import ./configs/flatpak;
-
-  # Disk Mounting
+  # Disk mounting
   services.udiskie.enable = true;
 
-  # Temp lock-screen services (To be replace with quickshell)
+  # Temp lock-screen service (to be replaced with quickshell)
   programs.swaylock.enable = true;
 
-  # Enable OBS for recording!
+  # Enable OBS for recording
   programs.obs-studio.enable = true;
 
   programs.nh = {
@@ -111,24 +107,7 @@ in {
     flake = "/home/pbmine/compliance";
   };
 
-  programs.nvf = {
-    enable = true;
-    # Import the settings instead of writing down here!
-    settings = import ./configs/nvf {inherit pkgs;};
-  };
-
-  # Enable quickshell
-  programs.quickshell = {
-    enable = true;
-    # configs = {
-    # "shell.qml" = ./configs/quickshell/shell.qml;
-    #"Colors.qml" = ./configs/quickshell/Colors.qml;
-    #};
-  };
-
-  programs.nixcord = import ./configs/nixcord;
-
-  # a bunch of programs for user
+  # User programs
   programs.git.enable = true;
   programs.prismlauncher.enable = true;
 
@@ -141,12 +120,6 @@ in {
 
   programs.firefox.enable = true;
 
-  programs.ghostty = {
-    enable = true;
-    installVimSyntax = true;
-    settings = import ./configs/ghostty;
-  };
-
   programs.fuzzel = {
     enable = true;
     settings = {
@@ -156,31 +129,5 @@ in {
     };
   };
 
-  programs.yazi = {
-    enable = true;
-  };
-
-  # For matugen instant use, Only flake version of the package are used
-
-  xdg.configFile = lib.mkMerge [
-    {
-      "matugen" = {
-        source = makeSymlink "${config.home.homeDirectory}/compliance/system/users/pbmine/configs/matugen";
-        recursive = true;
-      };
-
-      "niri" = {
-        source = makeSymlink "${config.home.homeDirectory}/compliance/system/users/pbmine/configs/niri/niri-configs";
-      };
-
-      "ghostty/shaders" = {
-        source = makeSymlink "${config.home.homeDirectory}/compliance/system/users/pbmine/configs/ghostty/shaders";
-      };
-
-      "quickshell" = {
-        source = makeSymlink "${config.home.homeDirectory}/compliance/system/users/pbmine/configs/quickshell";
-        recursive = true;
-      };
-    }
-  ];
+  programs.yazi.enable = true;
 }
