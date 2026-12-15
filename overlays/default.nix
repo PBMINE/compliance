@@ -3,7 +3,7 @@
     inputs.niri.overlays.niri
     inputs.rs-pug.overlays.default
     (final: prev: let
-      system = prev.stdenv.hostPlatform.system;
+      inherit (prev.stdenv.hostPlatform) system;
       customPackages = import ../packages {
         pkgs = prev;
         inherit inputs;
@@ -15,7 +15,7 @@
         matugen = inputs.matugen.packages.${system}.default;
         qml-language-server = inputs.qml-language-server.packages.${system}.default;
 
-        vimPlugins = prev.vimPlugins // customPackages.nvim-plugins;
+        vimPlugins = prev.vimPlugins.extend (_: _: customPackages.nvim-plugins);
       })
   ];
 }

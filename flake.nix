@@ -117,7 +117,7 @@
                 nix-flatpak.homeManagerModules.nix-flatpak
                 nvf.homeModules.default
                 apps.homeManagerModules.davinci-resolve-studio
-                ./system/users/pbmine/pbmine.nix
+                ./system/users/pbmine
               ];
             };
           };
