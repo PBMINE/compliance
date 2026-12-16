@@ -77,6 +77,11 @@
       url = "github:JustRoccat/rs-pug";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    luau-lsp-latest = {
+      url = "git+https://github.com/JohnnyMorganz/luau-lsp/?submodules=1";
+      flake = false;
+    };
   };
 
   outputs = {
