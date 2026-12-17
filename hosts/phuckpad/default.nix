@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }: {
+{
+  pkgs,
+  inputs,
+  ...
+}:
+{
   imports = [
     ./hardware
   ];
@@ -11,7 +16,7 @@
     enable = true;
     clean = {
       enable = true;
-      dates = "3d";
+      dates = "*-*-1/3 00:00:00";
       extraArgs = "--keep-since 3d --keep 3";
     };
   };
