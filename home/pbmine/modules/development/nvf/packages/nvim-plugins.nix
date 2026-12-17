@@ -1,7 +1,8 @@
 {
   vimUtils,
   fetchFromGitHub,
-}: {
+}:
+{
   matugen-nvim = vimUtils.buildVimPlugin {
     pname = "matugen.nvim";
     version = "main";

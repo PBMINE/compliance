@@ -1,7 +1,10 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   imports = [
-    ./hardware/hardware-configuration.nix
-    ./disko/disk-config.nix
+    ./hardware
+  ];
+
+  nixpkgs.overlays = [
+    inputs.niri.overlays.niri
   ];
 
   programs.nh = {

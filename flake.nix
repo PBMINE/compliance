@@ -1,5 +1,6 @@
 {
   description = "Just a Nix that comply";
+
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-unstable";
 
@@ -84,50 +85,52 @@
     };
   };
 
-  outputs = {
-    nixpkgs,
-    home-manager,
-    disko,
-    nvf,
-    niri,
-    nixcord,
-    nix-flatpak,
-    users,
-    apps,
-    bootvine,
-    ...
-  } @ inputs: {
-    formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
-    nixosConfigurations.phuckpad = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = {inherit inputs;};
-      modules = [
-        ./system/configuration.nix
-        ./overlays
-        disko.nixosModules.disko
-        niri.nixosModules.niri
-        nix-flatpak.nixosModules.nix-flatpak
-        bootvine.nixosModules.default
-        users.nixosModules.secret-user
-        home-manager.nixosModules.home-manager
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "backup";
-            extraSpecialArgs = {inherit inputs;};
-            users.pbmine = {
-              imports = [
-                nixcord.homeModules.nixcord
-                nix-flatpak.homeManagerModules.nix-flatpak
-                nvf.homeModules.default
-                apps.homeManagerModules.davinci-resolve-studio
-                ./system/users/pbmine
-              ];
+  outputs =
+    {
+      nixpkgs,
+      home-manager,
+      disko,
+      nvf,
+      niri,
+      nixcord,
+      nix-flatpak,
+      users,
+      apps,
+      bootvine,
+      ...
+    }@inputs:
+    {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+
+      nixosConfigurations.phuckpad = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/phuckpad
+          disko.nixosModules.disko
+          niri.nixosModules.niri
+          nix-flatpak.nixosModules.nix-flatpak
+          bootvine.nixosModules.default
+          users.nixosModules.secret-user
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "backup";
+              extraSpecialArgs = { inherit inputs; };
+              users.pbmine = {
+                imports = [
+                  nixcord.homeModules.nixcord
+                  nix-flatpak.homeManagerModules.nix-flatpak
+                  nvf.homeModules.default
+                  apps.homeModules.davinci-resolve-studio
+                  ./home/pbmine
+                ];
+              };
             };
-          };
-        }
-      ];
+          }
+        ];
+      };
     };
-  };
 }

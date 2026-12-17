@@ -1,15 +1,23 @@
+{ pkgs, inputs, ... }:
+let
+  system = pkgs.stdenv.hostPlatform.system;
+
+  flakePackages = {
+    quadra = inputs.quadra-roblox.packages.${system}.default;
+    matugen = inputs.matugen.packages.${system}.default;
+    rs-pug = inputs.rs-pug.packages.${system}.rs-pug;
+  };
+in
 {
-  pkgs,
-  lib,
-  ...
-}: {
-  imports = let
-    byName = lib.filesystem.listFilesRecursive ./configs/by-name;
-    byType =
-      builtins.filter (path: baseNameOf path == "default.nix")
-      (lib.filesystem.listFilesRecursive ./configs/by-type);
-  in
-    byName ++ byType;
+  imports = [
+    ./modules/applications/flatpak.nix
+    ./modules/applications/nixcord.nix
+    ./modules/desktop/matugen
+    ./modules/desktop/niri
+    ./modules/desktop/quickshell
+    ./modules/development/ghostty
+    ./modules/development/nvf
+  ];
 
   home = {
     username = "pbmine";
@@ -63,11 +71,11 @@
     opencode
     rust-analyzer
     # Experimental Roblox client
-    quadra
+    flakePackages.quadra
     bluetui
-    matugen
+    flakePackages.matugen
     xwayland-satellite-unstable
-    rs-pug
+    flakePackages.rs-pug
     sdl3.lib
     arduino-ide
     heimdall-gui

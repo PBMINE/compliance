@@ -1,7 +1,8 @@
-{config, ...}: let
-  flakeDirectory = "${config.home.homeDirectory}/compliance";
-  makeSymlink = path: config.lib.file.mkOutOfStoreSymlink "${flakeDirectory}/${path}";
-in {
+{ config, ... }:
+let
+  compDirectory = "${config.home.homeDirectory}/compliance";
+in
+{
   programs.ghostty = {
     enable = true;
     installVimSyntax = true;
@@ -18,5 +19,5 @@ in {
   };
 
   xdg.configFile."ghostty/shaders".source =
-    makeSymlink "system/users/pbmine/configs/by-type/development/ghostty/shaders";
+    config.lib.file.mkOutOfStoreSymlink "${compDirectory}/home/pbmine/configs/ghostty/shaders";
 }

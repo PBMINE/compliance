@@ -1,4 +1,13 @@
-{pkgs, ...}: {
+{ pkgs, inputs, ... }:
+let
+  system = pkgs.stdenv.hostPlatform.system;
+
+  luauLsp = pkgs.callPackage ./packages/luau-lsp.nix { inherit inputs; };
+  rojo = pkgs.callPackage ./packages/rojo.nix { };
+  customPlugins = pkgs.callPackage ./packages/nvim-plugins.nix { };
+  qmlLanguageServer = inputs.qml-language-server.packages.${system}.default;
+in
+{
   programs.nvf = {
     enable = true;
     settings = {
@@ -17,12 +26,12 @@
 
         tabline.nvimBufferline.enable = true;
 
-        extraPackages = with pkgs; [
-          qml-language-server
-          luau-lsp-latest
+        extraPackages = [
+          qmlLanguageServer
+          luauLsp
           rojo
-          imagemagick
-          ghostscript
+          pkgs.imagemagick
+          pkgs.ghostscript
         ];
 
         lsp = {
@@ -31,8 +40,8 @@
           lightbulb.enable = true;
           servers = {
             qml-language-server = {
-              cmd = ["qml-language-server"];
-              filetypes = ["qml"];
+              cmd = [ "qml-language-server" ];
+              filetypes = [ "qml" ];
               root_markers = [
                 "qmldir"
                 "shell.qml"
@@ -50,7 +59,7 @@
 
         lazy.plugins = {
           "matugen.nvim" = {
-            package = pkgs.vimPlugins.matugen-nvim;
+            package = customPlugins.matugen-nvim;
             setupModule = "matugen";
             setupOpts = {
               palette_path = "~/.config/matugen/themes/nvim-colors.json";
@@ -81,9 +90,9 @@
           };
 
           "rojo.nvim" = {
-            package = pkgs.vimPlugins.rojo-nvim;
+            package = customPlugins.rojo-nvim;
             setupModule = "rojo";
-            setupOpts = {};
+            setupOpts = { };
           };
         };
 
@@ -130,7 +139,10 @@
           enableFormat = true;
           nix = {
             enable = true;
-            lsp.servers = ["nixd"];
+            lsp.servers = [ "nixd" ];
+            format = {
+              type = [ "nixfmt" ];
+            };
           };
           markdown.enable = true;
           zig.enable = true;
