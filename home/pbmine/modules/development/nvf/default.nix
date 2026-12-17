@@ -1,28 +1,29 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  lib,
+  ...
+}:
 let
-  system = pkgs.stdenv.hostPlatform.system;
-
   luauLsp = pkgs.callPackage ./packages/luau-lsp.nix { inherit inputs; };
   rojo = pkgs.callPackage ./packages/rojo.nix { };
   customPlugins = pkgs.callPackage ./packages/nvim-plugins.nix { };
-  qmlLanguageServer = inputs.qml-language-server.packages.${system}.default;
 in
 {
   programs.nvf = {
     enable = true;
     settings = {
       vim = {
-
         options = {
           shiftwidth = 2;
           tabstop = 2;
           softtabstop = 2;
           expandtab = true;
         };
+
         statusline.lualine.enable = true;
         telescope.enable = true;
         autocomplete.nvim-cmp.enable = true;
-
         presence.cord-nvim.enable = true;
 
         filetree = {
@@ -33,28 +34,23 @@ in
 
         tabline.nvimBufferline.enable = true;
 
-        extraPackages = [
-          qmlLanguageServer
+        extraPackages = with pkgs; [
           luauLsp
           rojo
-          pkgs.imagemagick
-          pkgs.ghostscript
+          selene
+          imagemagick
+          ghostscript
         ];
 
         lsp = {
           enable = true;
           formatOnSave = true;
           lightbulb.enable = true;
-          servers = {
-            qml-language-server = {
-              cmd = [ "qml-language-server" ];
-              filetypes = [ "qml" ];
-              root_markers = [
-                "qmldir"
-                "shell.qml"
-                ".git"
-              ];
-            };
+          servers.qmlls = {
+            cmd = lib.mkForce [
+              "${pkgs.kdePackages.qtdeclarative}/bin/qmlls"
+              "-E"
+            ];
           };
         };
 
@@ -86,7 +82,7 @@ in
               };
               sourcemap = {
                 enabled = true;
-                autogenerate = true; # automatic generation when the server is initialized
+                autogenerate = true;
                 rojo_path = "rojo";
                 rojo_project_file = "default.project.json";
                 include_non_scripts = true;
@@ -108,9 +104,7 @@ in
             enable = true;
             setupOpts = {
               formatters_by_ft = {
-                luau = [
-                  "stylua"
-                ];
+                luau = [ "stylua" ];
               };
             };
             presets = {
@@ -123,9 +117,11 @@ in
 
         diagnostics = {
           enable = true;
-          presets = {
-            selene = {
-              enable = true;
+          nvim-lint = {
+            enable = true;
+            linters_by_ft = {
+              lua = [ "selene" ];
+              luau = [ "selene" ];
             };
           };
         };
@@ -153,10 +149,8 @@ in
           };
           markdown.enable = true;
           zig.enable = true;
-          qml = {
-            enable = true;
-            lsp.enable = false;
-          };
+          qml.enable = true;
+
           toml.enable = true;
           json.enable = true;
           lua.enable = true;

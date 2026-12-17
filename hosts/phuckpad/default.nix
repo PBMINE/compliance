@@ -31,14 +31,13 @@
 
       # Add Chinese nix-channels location to speedup rebuilding for asian (Like ME!)
       substituters = [
-        "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
         "https://mirror.sjtu.edu.cn/nix-channels/store"
+        "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
         "https://mirrors.ustc.edu.cn/nix-channels/store"
         "https://cache.nixos.org/"
       ];
-
-      # http-connections = 64;
-      # max-substitution-jobs = 64;
+      connect-timeout = 5;
+      fallback = true;
       auto-optimise-store = true;
     };
   };
@@ -176,6 +175,7 @@
   # For keyring
   security.pam.services.sddm-autologin.enableGnomeKeyring = true;
 
+  # Disk optimization and automation
   services.btrfs.autoScrub = {
     enable = true;
     fileSystems = [ "/" ];
