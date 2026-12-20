@@ -2,7 +2,7 @@
 
 let
   gitEmail = "93832445+PBMINE@users.noreply.github.com";
-  sshKey = "${config.home.homeDirectory}/.ssh/id_ed25519";
+  sshKey = "${config.home.homeDirectory}/.ssh/id_tpm_git";
 in
 {
   programs.git = {
@@ -14,7 +14,7 @@ in
       signByDefault = true;
 
       allowedSigners = ''
-        ${gitEmail} namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFIa96RloL4X9nT6CPzAyWBuG47tZ7+fu71R03mcEuf/
+        ${gitEmail} namespaces="git" ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJVLcLgVU/D4/rdarPqI80X0kQuIGofR4HdXMJ2/3Tmx51NSrXzGNo24K2osAu59SmrFMasAlLUGI+VumlGdbEs=
       '';
     };
 

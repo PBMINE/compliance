@@ -74,19 +74,17 @@
 
   #  move stuff from machine genarated hardware config
   boot.kernelModules = [
-    "uinput"
     "ntsync"
   ];
 
-  boot.loader.grub = {
+  boot.loader.limine = {
     enable = true;
     efiSupport = true;
-    efiInstallAsRemovable = true;
-    device = "nodev";
   };
 
   boot.loader.efi = {
     efiSysMountPoint = "/boot";
+    canTouchEfiVariables = true;
   };
 
   # Hardware Related Settings
@@ -107,7 +105,7 @@
         Experimental = true;
         FastConnectable = true;
       };
-      policy = {
+      Policy = {
         AutoEnable = true;
       };
     };
@@ -118,7 +116,6 @@
     enable32Bit = true;
     extraPackages = with pkgs; [
       mesa.opencl
-      vulkan-loader
     ];
   };
 
@@ -127,11 +124,19 @@
   time.timeZone = "Asia/Bangkok";
 
   networking.hostName = "phuckpad";
-  networking.wireless.iwd.enable = true;
+  networking.wireless.iwd = {
+    enable = true;
+    settings = {
+      General = {
+        AddressRandomization = "network";
+      };
+    };
+  };
   networking.networkmanager = {
     enable = true;
     wifi.backend = "iwd";
   };
+  networking.nftables.enable = true;
 
   users.users.pbmine = {
     isNormalUser = true;
@@ -141,7 +146,9 @@
     extraGroups = [
       "wheel"
       "networkmanager"
+      "uinput"
       "dialout"
+      "tss"
     ];
   };
 
@@ -151,6 +158,8 @@
   services.upower.enable = true; # Enable it for Quickshell to access it
 
   services.gvfs.enable = true;
+
+  services.fwupd.enable = true;
 
   services.udisks2.enable = true;
 
@@ -174,6 +183,13 @@
     update.onActivation = true;
   };
 
+  services.resolved.enable = true;
+
+  services.userborn = {
+    enable = true;
+    passwordFilesLocation = "/var/lib/nixos";
+  };
+
   # Sound Services
   # Enable Real-Time access for pipewire
   security.rtkit.enable = true;
@@ -190,16 +206,24 @@
   # Enable PAM for swaylock to work (Will be removed soon)
   security.pam.services.swaylock = { };
 
+  # Use TPM 2.0
+  security.tpm2 = {
+    enable = true;
+    pkcs11.enable = true;
+    tctiEnvironment.enable = true;
+  };
+
   # For keyring
   security.pam.services.sddm-autologin.enableGnomeKeyring = true;
+
+  # Replacing C based sudo with rust based sudo
+  security.sudo-rs.enable = true;
 
   # Disk optimization and automation
   services.btrfs.autoScrub = {
     enable = true;
     fileSystems = [ "/" ];
   };
-
-  services.fstrim.enable = true;
 
   # Programs require for home to work
   programs.niri = {
@@ -234,5 +258,15 @@
       RUSTICL_FEATURES = "fp64";
     };
   };
+
+  # systemd stuff
+  systemd.oomd.enableUserSlices = true;
+
+  # experimental
+  system.etc.overlay = {
+    enable = true;
+    mutable = true;
+  };
+
   system.stateVersion = "26.11";
 }
