@@ -16,7 +16,9 @@ in
     ./modules/desktop/niri
     ./modules/desktop/quickshell
     ./modules/development/ghostty
+    ./modules/development/git
     ./modules/development/nvf
+    ./modules/development/ssh
   ];
 
   home = {
@@ -116,7 +118,6 @@ in
   };
 
   # User programs
-  programs.git.enable = true;
   programs.prismlauncher.enable = true;
 
   programs.fish = {

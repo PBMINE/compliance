@@ -8,13 +8,13 @@ in
     installVimSyntax = true;
     settings = {
       theme = "Matugen";
-      font-family = "IosevkaTerm Nerd Font";
+      font-family = "NeoSpleen";
       font-size = 14;
       custom-shader = "shaders/cursor_warp.glsl";
       custom-shader-animation = "always";
       window-padding-x = 30;
       window-padding-y = 30;
-      background-opacity = 0.85;
+      background-opacity = 0.92;
     };
   };
 

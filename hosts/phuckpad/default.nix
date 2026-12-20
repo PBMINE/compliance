@@ -8,8 +8,26 @@
     ./hardware
   ];
 
-  nixpkgs.overlays = [
-    inputs.niri.overlays.niri
+  nixpkgs.overlays = with inputs; [
+    niri.overlays.niri
+    neospleen.overlays.default
+  ];
+
+  system.replaceDependencies.replacements = [
+    {
+      oldDependency = pkgs.libinput.out;
+      newDependency =
+        (pkgs.libinput.overrideAttrs (_: {
+          version = "1.32.0";
+          src = pkgs.fetchFromGitLab {
+            domain = "gitlab.freedesktop.org";
+            owner = "libinput";
+            repo = "libinput";
+            tag = "1.32.0";
+            hash = "sha256-nPvnFqb/t+1IKbdDzmr5ht/BG2OAl1AJm1c24lBULoM=";
+          };
+        })).out;
+    }
   ];
 
   programs.nh = {
@@ -195,6 +213,7 @@
   fonts.packages = with pkgs; [
     nerd-fonts.iosevka
     nerd-fonts.iosevka-term
+    neospleen
   ];
 
   # Install Steam

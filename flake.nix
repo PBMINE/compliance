@@ -78,6 +78,11 @@
       url = "git+https://github.com/JohnnyMorganz/luau-lsp/?submodules=1";
       flake = false;
     };
+
+    neospleen = {
+      url = "github:mbwilding/NeoSpleen";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -98,7 +103,6 @@
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
 
       nixosConfigurations.phuckpad = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/phuckpad

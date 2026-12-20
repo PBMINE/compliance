@@ -49,7 +49,6 @@ in
           servers.qmlls = {
             cmd = lib.mkForce [
               "${pkgs.kdePackages.qtdeclarative}/bin/qmlls"
-              "-E"
             ];
           };
         };

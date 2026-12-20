@@ -29,11 +29,11 @@ PanelWindow {
     implicitWidth: 1024
     implicitHeight: 47
 
-    property color surfaceColor: Qt.alpha(Theme.Matugen.md3.surface, 0.85)
+    property color surfaceColor: Qt.alpha(Theme.Matugen.md3.surface, 0.92)
     property color foregroundColor: Theme.Matugen.md3.on_surface
     property color primaryColor: Theme.Matugen.md3.primary
 
-    property string fontFamily: "Iosevka Nerd Font"
+    property string fontFamily: "NeoSpleen"
     property int fontSize: 14
 
     Item {
@@ -83,11 +83,12 @@ PanelWindow {
                         text: niri.workspaces.indexOfId(model.id) + 1
                         color: isActive ? "#000000" : root.foregroundColor
                         anchors.centerIn: parent
+                        renderType: Text.NativeRendering
 
                         font {
                             family: root.fontFamily
                             pixelSize: root.fontSize
-                            bold: true
+                            weight: root.fontWeight
                         }
                     }
 
@@ -158,11 +159,11 @@ PanelWindow {
 
                         text: Math.round(batteryIcon.batteryPercentage)
                         color: "#000000"
+                        renderType: Text.NativeRendering
 
                         font {
                             family: root.fontFamily
                             pixelSize: root.fontSize - 2
-                            bold: true
                         }
                     }
                 }
@@ -185,8 +186,9 @@ PanelWindow {
             Text {
                 id: clock
 
-                text: Qt.formatDateTime(new Date(), "dddd hh:mm")
+                text: Qt.formatDateTime(new Date(), "dddd hh:mm AP")
                 color: root.foregroundColor
+                renderType: Text.NativeRendering
 
                 Layout.rightMargin: 10
                 Layout.leftMargin: 10
@@ -194,7 +196,6 @@ PanelWindow {
                 font {
                     family: root.fontFamily
                     pixelSize: root.fontSize
-                    bold: true
                 }
 
                 Timer {
@@ -203,7 +204,7 @@ PanelWindow {
                     repeat: true
 
                     onTriggered: {
-                        clock.text = Qt.formatDateTime(new Date(), "dddd hh:mm");
+                        clock.text = Qt.formatDateTime(new Date(), "dddd hh:mm AP");
                     }
                 }
             }
