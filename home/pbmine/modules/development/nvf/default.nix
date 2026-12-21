@@ -74,7 +74,7 @@ in
             setupModule = "luau-lsp";
             setupOpts = {
               platform = {
-                type = "roblox";
+                type = lib.mkLuaInline ''vim.fs.root(0, function(name) return name:match ".+%.project%.json$" end) and "roblox" or "standard"'';
               };
               types = {
                 roblox_security_level = "PluginSecurity";

@@ -9,19 +9,6 @@ let
 
   sshAdd = "${config.services.ssh-agent.package}/bin/ssh-add";
 
-  # might split this into a app instead of a shell script
-  sshAskpass = pkgs.writeShellScript "ssh-askpass-tpm" ''
-    while IFS='=' read -r name value; do
-      case "$name" in
-        DISPLAY|WAYLAND_DISPLAY|XAUTHORITY|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS|XDG_CURRENT_DESKTOP|XDG_SESSION_TYPE|QT_QPA_PLATFORM)
-          export "$name=$value"
-          ;;
-      esac
-    done < <(${pkgs.systemd}/bin/systemctl --user show-environment)
-
-    exec ${pkgs.lxqt.lxqt-openssh-askpass}/bin/lxqt-openssh-askpass "$@"
-  '';
-
   loadTpmProvider = pkgs.writeShellScript "ssh-add-tpm-pkcs11" ''
     set -eu
 
@@ -30,10 +17,9 @@ let
       exit 0
     fi
 
-
     ${sshAdd} -e '${pkcs11Provider}' >/dev/null 2>&1 || true
 
-    exec ${sshAdd} -s '${pkcs11Provider}'
+    exec ${sshAdd} -P -s '${pkcs11Provider}'
   '';
 in
 {
@@ -55,6 +41,7 @@ in
       Description = "Load TPM2 PKCS#11 provider into SSH agent";
 
       Requires = [ "ssh-agent.service" ];
+
       After = [
         "graphical-session.target"
         "ssh-agent.service"
@@ -75,8 +62,7 @@ in
       Environment = [
         "SSH_AUTH_SOCK=%t/${config.services.ssh-agent.socket}"
         "TPM2_PKCS11_STORE=${config.home.homeDirectory}/.tpm2_pkcs11"
-        "SSH_ASKPASS=${sshAskpass}"
-        "SSH_ASKPASS_REQUIRE=force"
+        "SSH_ASKPASS_REQUIRE=never"
       ];
 
       ExecStart = "${loadTpmProvider}";
