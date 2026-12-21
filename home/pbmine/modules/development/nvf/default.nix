@@ -19,6 +19,7 @@ in
           tabstop = 2;
           softtabstop = 2;
           expandtab = true;
+          exrc = true;
         };
 
         statusline.lualine.enable = true;
