@@ -26,8 +26,8 @@ in
 
       init = {
         defaultBranch = "main";
-        defaultRefFormat = "reftable";
-        defaultObjectFormat = "sha256";
+        # defaultRefFormat = "reftable";
+        # defaultObjectFormat = "sha256";
       };
 
       pull.rebase = true;
