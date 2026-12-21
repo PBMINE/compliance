@@ -405,11 +405,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797813624,
-        "narHash": "sha256-r8woNWBIPtzcRQhSAzByq5AO61onzwxIvD6QUESjVd8=",
+        "lastModified": 1797837911,
+        "narHash": "sha256-X7DPaUC4EMJM6JYYwk0o/x4cJctIoThzMnHqblv0Bok=",
         "owner": "4evy",
         "repo": "nixcord",
-        "rev": "9b3ffa40e7532830a191fe31c715ca060814b794",
+        "rev": "b360bcf70d6c443ca9ce89b3f1b8b4a77cafc2e6",
         "type": "github"
       },
       "original": {
@@ -561,11 +561,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797689996,
-        "narHash": "sha256-Sb9Yij6qocDx0DOGAWuyEdDW0uW/dfbwSRTX1PGRA5A=",
+        "lastModified": 1797858994,
+        "narHash": "sha256-t4OR9JMGy5wOzb4jmuOGR55ypCJrn9X2EQFxJaj2reY=",
         "owner": "QuadraHQ",
         "repo": "Quadra",
-        "rev": "eaed0401a499612e187f643017726e57c006399e",
+        "rev": "eeb4bff2df3c5eb3ed9a4fcb91db34b38ae14b2c",
         "type": "github"
       },
       "original": {
