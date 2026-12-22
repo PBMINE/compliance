@@ -93,6 +93,10 @@ in
     };
   };
 
+  programs.nix-index = {
+    enable = true;
+  };
+
   programs.davinci-resolve-studio = {
     enable = true;
     gpu = "none";

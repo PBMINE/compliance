@@ -5,6 +5,9 @@
     neospleen.overlays.default
   ];
 
+  # Disabled perl based packages
+  programs.command-not-found.enable = false;
+
   # Another NIX helper
   programs.nh = {
     enable = true;

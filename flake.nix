@@ -83,6 +83,11 @@
       url = "github:mbwilding/NeoSpleen";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -97,6 +102,7 @@
       users,
       apps,
       bootvine,
+      nix-index-database,
       ...
     }@inputs:
     {
@@ -124,6 +130,7 @@
                   nix-flatpak.homeManagerModules.nix-flatpak
                   nvf.homeModules.default
                   apps.homeModules.davinci-resolve-studio
+                  nix-index-database.homeModules.default
                   ./home/pbmine
                 ];
               };

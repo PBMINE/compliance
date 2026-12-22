@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 let
   gitEmail = "93832445+PBMINE@users.noreply.github.com";
@@ -7,7 +7,7 @@ in
 {
   programs.git = {
     enable = true;
-
+    package = pkgs.gitMinimal;
     signing = {
       format = "ssh";
       key = "${sshKey}.pub";

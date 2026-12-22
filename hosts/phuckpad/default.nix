@@ -45,11 +45,22 @@
     ];
   };
 
-  # experimental
-  system.etc.overlay = {
-    enable = true;
-    mutable = true;
+  environment.defaultPackages = [ ];
+
+  documentation = {
+    info.enable = false;
+    nixos.enable = false;
   };
 
-  system.stateVersion = "26.11";
+  system = {
+    tools.nixos-generate-config.enable = false;
+
+    # experimental
+    etc.overlay = {
+      enable = true;
+      mutable = true;
+    };
+
+    stateVersion = "26.11";
+  };
 }
