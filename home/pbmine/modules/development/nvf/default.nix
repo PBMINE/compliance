@@ -52,6 +52,9 @@ in
               "${pkgs.kdePackages.qtdeclarative}/bin/qmlls"
             ];
           };
+          servers."*" = {
+            capabilities = lib.mkLuaInline ''vim.tbl_deep_extend("force", capabilities, { workspace = { didChangeWatchedFiles = { dynamicRegistration = true } } })'';
+          };
         };
 
         treesitter = {
@@ -125,6 +128,17 @@ in
             };
           };
         };
+
+        autocmds = [
+          {
+            event = [ "InsertLeave" ];
+            callback = lib.mkLuaInline ''
+              function(args)
+                nvf_lint(args.buf)
+              end
+            '';
+          }
+        ];
 
         utility = {
           images = {
