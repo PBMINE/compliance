@@ -111,7 +111,7 @@
       nixosConfigurations.phuckpad = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
-          ./hosts/phuckpad
+          ./configuration.nix
           disko.nixosModules.disko
           niri.nixosModules.niri
           nix-flatpak.nixosModules.nix-flatpak

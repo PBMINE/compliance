@@ -1,13 +1,13 @@
 { ... }: {
   imports = [
-    ./audio
-    ./auto-gen
-    ./disks
-    ./bluetooth
-    ./bootloader
-    ./kernel
-    ./graphics
-    ./networks
+    ./audio.nix
+    ./auto-gen.nix
+    ./disks.nix
+    ./bluetooth.nix
+    ./bootloader.nix
+    ./kernel.nix
+    ./graphics.nix
+    ./networks.nix
   ];
 
   # Peripherals

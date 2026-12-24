@@ -84,6 +84,8 @@ in
     spotify
     blockbench
     virt-viewer
+    dix
+    rom
   ];
 
   programs.starship = {
