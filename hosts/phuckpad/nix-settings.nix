@@ -30,6 +30,9 @@
   nixpkgs = {
     config = {
       allowUnfree = true;
+      permittedInsecurePackages = [
+        "pnpm-11.27.0"
+      ];
     };
   };
 }

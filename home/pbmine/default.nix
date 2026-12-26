@@ -6,7 +6,6 @@ let
     quadra = inputs.quadra-roblox.packages.${system}.default;
     matugen = inputs.matugen.packages.${system}.default;
     rs-pug = inputs.rs-pug.packages.${system}.rs-pug;
-    deadlock-mod-manager = inputs.deadlock-mod-manager.packages.${system}.nightly;
   };
 in
 {
@@ -87,7 +86,7 @@ in
     virt-viewer
     dix
     rom
-    flakePackages.deadlock-mod-manager
+    deadlock-mod-manager
   ];
 
   programs.starship = {

@@ -41,6 +41,11 @@
     passwordFilesLocation = "/var/lib/nixos";
   };
 
+  services.kmscon = {
+    enable = true;
+    config.font-name = "Iosevka Nerd Font";
+  };
+
   # Disk optimization and automation
   services.btrfs.autoScrub = {
     enable = true;

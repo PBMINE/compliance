@@ -2,7 +2,6 @@
   "$declared": {
     "apps": "git+http://192.168.1.52/PBMINE/priv-modules",
     "bootvine": "git+https://codeberg.org/wvhulle/bootvine",
-    "deadlock-mod-manager": "github:deadlock-mod-manager/deadlock-mod-manager/cachix",
     "disko": "github:nix-community/disko/latest",
     "home-manager": "github:nix-community/home-manager",
     "iets": "github:numtide/iets",
@@ -33,9 +32,9 @@
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
     "ref": "HEAD",
-    "rev": "6f4d7ccc07c740f08e863e6a4b1ac81137b02825",
-    "narHash": "sha256-SuxqOBAbERZLHlXMtaRoHf6+jsOpDfC/1tNfSMnVAjs=",
-    "lastModified": 1798070470
+    "rev": "2ef10ae71bc60b66b156c190f5c03f283ef7b07d",
+    "narHash": "sha256-MzRaOvHJI4h/G+lJVctae2Wx5F2FeXG1nNUezrB+PSo=",
+    "lastModified": 1798294184
   },
   "crane": {
     "type": "github",
@@ -44,15 +43,6 @@
     "rev": "d998cece3aa3e1b6bbb405f361af53b7e3682406",
     "narHash": "sha256-u1XjFo2JhkMnUTMTEdR1GiI5LOnFJf24fobt1D9U9OQ=",
     "lastModified": 1797383977
-  },
-  "deadlock-mod-manager": {
-    "type": "github",
-    "owner": "deadlock-mod-manager",
-    "repo": "deadlock-mod-manager",
-    "rev": "bf77de7bd4e4da8d154dd33f89951a5e2325f702",
-    "narHash": "sha256-L1tEkMVi7DfUaG47apF4qN8CrfVDQThUpvgl5iVLZIQ=",
-    "lastModified": 1798288756,
-    "public": true
   },
   "default": {
     "type": "github",
@@ -100,9 +90,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "iets",
-    "rev": "51ce09e8afd54cdc18e6a7d2ca1c6ad21a4486f9",
-    "narHash": "sha256-3llE7n4Oyg5U5jzOhj9oFH45NEXr1C/lnaT3BXFp838=",
-    "lastModified": 1798226997,
+    "rev": "517b8824e4161e6ddb19e75e910aa10451aa4d1a",
+    "narHash": "sha256-m4KLGdxQjg1CwiEdTKPI3E1DJJ5RLNqs9fc+DhZiyIA=",
+    "lastModified": 1798297519,
     "public": true
   },
   "luau-lsp-latest": {

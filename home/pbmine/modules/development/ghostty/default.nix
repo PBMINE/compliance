@@ -8,7 +8,7 @@ in
     installVimSyntax = true;
     settings = {
       theme = "Matugen";
-      font-family = "NeoSpleen";
+      font-family = "Iosevka Nerd Font";
       font-size = 14;
       custom-shader = "shaders/cursor_warp.glsl";
       custom-shader-animation = "always";

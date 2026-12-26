@@ -127,10 +127,6 @@ url = "gh:mbwilding/NeoSpleen"
 [inputs.nix-index-database]
 url = "gh:nix-community/nix-index-database"
 
-[inputs.deadlock-mod-manager]
-url            = "gh:deadlock-mod-manager/deadlock-mod-manager/cachix"
-exclude_follow = ["nixpkgs"]
-
 [inputs.iets]
 url            = "gh:numtide/iets"
 exclude_follow = ["nixpkgs"]

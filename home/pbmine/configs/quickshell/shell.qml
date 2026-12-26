@@ -33,7 +33,7 @@ PanelWindow {
     property color foregroundColor: Theme.Matugen.md3.on_surface
     property color primaryColor: Theme.Matugen.md3.primary
 
-    property string fontFamily: "NeoSpleen"
+    property string fontFamily: "Iosevka Nerd Font"
     property int fontSize: 14
 
     Item {
