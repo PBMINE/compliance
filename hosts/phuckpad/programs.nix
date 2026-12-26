@@ -34,7 +34,29 @@
   programs.tack.enable = true;
 
   #Install Fonts (Doesnt find a way to do that with home-manager yet...)
-  fonts.packages = with pkgs; [
-    nerd-fonts.iosevka
-  ];
+  fonts = {
+    packages = with pkgs; [
+      nerd-fonts.iosevka
+      # Only good thai font here
+      (google-fonts.override {
+        fonts = [ "Mitr" ];
+      })
+    ];
+    fontconfig = {
+      defaultFonts = {
+        serif = [
+          "Iosevka Nerd Font"
+          "Mitr"
+        ];
+        sansSerif = [
+          "Iosevka Nerd Font"
+          "Mitr"
+        ];
+        monospace = [
+          "Iosevka Nerd Font"
+          "Mitr"
+        ];
+      };
+    };
+  };
 }
