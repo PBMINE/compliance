@@ -43,7 +43,11 @@
 
   services.kmscon = {
     enable = true;
-    config.font-name = "Iosevka Nerd Font";
+    config = {
+      hwaccel = true;
+      font-name = "Iosevka Nerd Font";
+      font-size = 18;
+    };
   };
 
   # Disk optimization and automation
