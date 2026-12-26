@@ -1,139 +1,49 @@
 {
   description = "Just a Nix that comply";
 
-  inputs = {
-    nixpkgs.url = "nixpkgs/nixos-unstable";
-
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    disko = {
-      url = "github:nix-community/disko/latest";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nvf = {
-      url = "github:notashelf/nvf";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    quickshell = {
-      url = "github:quickshell-mirror/quickshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nixcord = {
-      url = "github:4evy/nixcord";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nix-flatpak = {
-      url = "github:gmodena/nix-flatpak";
-    };
-
-    niri = {
-      url = "github:epireyn/niri-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    qml-niri = {
-      url = "github:imiric/qml-niri/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.quickshell.follows = "quickshell";
-    };
-
-    users = {
-      url = "path:/home/pbmine/priv-modules/users";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    apps = {
-      url = "path:/home/pbmine/priv-modules/apps";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    matugen = {
-      url = "github:InioX/Matugen";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    bootvine = {
-      url = "git+https://codeberg.org/wvhulle/bootvine";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    quadra-roblox = {
-      url = "github:QuadraHQ/Quadra";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    rs-pug = {
-      url = "github:JustRoccat/rs-pug";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    luau-lsp-latest = {
-      url = "git+https://github.com/JohnnyMorganz/luau-lsp/?submodules=1";
-      flake = false;
-    };
-
-    neospleen = {
-      url = "github:mbwilding/NeoSpleen";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nix-index-database = {
-      url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
   outputs =
-    {
-      nixpkgs,
-      home-manager,
-      disko,
-      nvf,
-      niri,
-      nixcord,
-      nix-flatpak,
-      users,
-      apps,
-      bootvine,
-      nix-index-database,
-      ...
-    }@inputs:
+    { self, ... }@args:
+    let
+      inputs =
+        (import ./.tack) {
+          overrides = args.tackOverrides or { };
+        }
+        // {
+          inherit self;
+        };
+    in
+    with inputs;
     {
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
 
       nixosConfigurations.phuckpad = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
+
         modules = [
           ./configuration.nix
           disko.nixosModules.disko
           niri.nixosModules.niri
           nix-flatpak.nixosModules.nix-flatpak
           bootvine.nixosModules.default
+          iets.nixosModules.default
           users.nixosModules.secret-user
           home-manager.nixosModules.home-manager
+
           {
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "backup";
               extraSpecialArgs = { inherit inputs; };
-              users.pbmine = {
-                imports = [
-                  nixcord.homeModules.nixcord
-                  nix-flatpak.homeManagerModules.nix-flatpak
-                  nvf.homeModules.default
-                  apps.homeModules.davinci-resolve-studio
-                  nix-index-database.homeModules.default
-                  ./home/pbmine
-                ];
-              };
+
+              users.pbmine.imports = [
+                nixcord.homeModules.nixcord
+                nix-flatpak.homeManagerModules.nix-flatpak
+                nvf.homeModules.default
+                apps.homeModules.davinci-resolve-studio
+                nix-index-database.homeModules.default
+                ./home/pbmine
+              ];
             };
           }
         ];

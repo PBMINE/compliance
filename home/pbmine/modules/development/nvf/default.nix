@@ -8,6 +8,14 @@ let
   luauLsp = pkgs.callPackage ./packages/luau-lsp.nix { inherit inputs; };
   rojo = pkgs.callPackage ./packages/rojo.nix { };
   customPlugins = pkgs.callPackage ./packages/nvim-plugins.nix { };
+  cordNvim = pkgs.callPackage (inputs.nvf.outPath + "/flake/pkgs/by-name/cord-nvim/package.nix") {
+    pins = inputs.nvf.pins // {
+      cord-nvim = inputs.nvf.pins.cord-nvim // {
+        revision = "f76c0b5673ce4ef32bf8ca52974ae7f3a98b6948";
+        hash = "sha256-dDcZ3N6RTX6RgnWrIRYFRvod7ioPoStMHyajx3XaZzo=";
+      };
+    };
+  };
 in
 {
   programs.nvf = {
@@ -21,6 +29,8 @@ in
           expandtab = true;
           exrc = true;
         };
+
+        pluginOverrides.cord-nvim = cordNvim;
 
         statusline.lualine.enable = true;
         telescope.enable = true;

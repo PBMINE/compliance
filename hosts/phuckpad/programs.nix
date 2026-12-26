@@ -32,6 +32,8 @@
 
   programs.fish.enable = true;
 
+  programs.tack.enable = true;
+
   #Install Fonts (Doesnt find a way to do that with home-manager yet...)
   fonts.packages = with pkgs; [
     nerd-fonts.iosevka
