@@ -121,9 +121,6 @@ url        = "gh:JohnnyMorganz/luau-lsp"
 type       = "fetch"
 submodules = true
 
-[inputs.neospleen]
-url = "gh:mbwilding/NeoSpleen"
-
 [inputs.nix-index-database]
 url = "gh:nix-community/nix-index-database"
 
