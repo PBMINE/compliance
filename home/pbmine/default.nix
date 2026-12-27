@@ -131,6 +131,32 @@ in
     enable = true;
     interactiveShellInit = ''
       set fish_greeting
+
+      function nh --wraps nh --description "nh with tack update for os --update"
+        set -l clean_args
+        set -l saw_update 0
+        set -l saw_os 0
+        for a in $argv
+          if test "$a" = "--update" -o "$a" = "-u"
+            set saw_update 1
+          else
+            set -a clean_args $a
+            if test "$a" = "os"
+              set saw_os 1
+            end
+          end
+        end
+        if test $saw_update -eq 1 -a $saw_os -eq 1
+          pushd /home/pbmine/compliance
+          tack update
+          set -l st $status
+          popd
+          if test $st -ne 0
+            return $st
+          end
+        end
+        command nh $clean_args
+      end
     '';
   };
 
