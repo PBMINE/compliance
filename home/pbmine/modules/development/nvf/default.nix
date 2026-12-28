@@ -22,12 +22,17 @@ in
           exrc = true;
         };
 
-        pluginOverrides.cord-nvim = pkgs.vimPlugins.cord-nvim;
+        pluginOverrides.cord-nvim = pkgs.vimPlugins.cord-nvim.overrideAttrs (_: {
+          pname = "cord-nvim";
+        });
 
         statusline.lualine.enable = true;
         telescope.enable = true;
         autocomplete.nvim-cmp.enable = true;
-        presence.cord-nvim.enable = true;
+        presence.cord-nvim = {
+          enable = true;
+          setupOpts.advanced.server.update = "none";
+        };
 
         filetree = {
           neo-tree = {

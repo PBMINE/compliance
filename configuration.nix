@@ -27,6 +27,8 @@
 
   environment.defaultPackages = [ ];
 
+  environment.etc."NIXOS".text = "This is a NixOS system.\n";
+
   documentation = {
     info.enable = false;
     nixos.enable = false;

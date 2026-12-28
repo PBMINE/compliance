@@ -27,6 +27,7 @@
           bootvine.nixosModules.default
           iets.nixosModules.default
           users.nixosModules.secret-user
+          ncro.nixosModules.default
           home-manager.nixosModules.home-manager
 
           {
