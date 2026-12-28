@@ -68,65 +68,84 @@ treefmt-nix  = "treefmt-nix"
 [inputs]
 
 [inputs.nixpkgs]
-url = "gh:NixOS/nixpkgs/nixos-unstable"
+url   = "gh:NixOS/nixpkgs/nixos-unstable"
+group = "system"
 
 [inputs.home-manager]
-url = "gh:nix-community/home-manager"
+url   = "gh:nix-community/home-manager"
+group = "system"
 
 [inputs.disko]
-url = "gh:nix-community/disko/latest"
+url   = "gh:nix-community/disko/latest"
+group = "system"
 
 [inputs.nvf]
-url = "gh:notashelf/nvf"
+url   = "gh:notashelf/nvf"
+group = "development"
 
 [inputs.quickshell]
-url = "gh:quickshell-mirror/quickshell"
+url   = "gh:quickshell-mirror/quickshell"
+group = "desktop"
 
 [inputs.nixcord]
-url = "gh:4evy/nixcord"
+url   = "gh:4evy/nixcord"
+group = "desktop"
 
 [inputs.nix-flatpak]
 url            = "gh:gmodena/nix-flatpak"
 exclude_follow = ["nixpkgs"]
+group          = "nix"
 
 [inputs.niri]
-url = "gh:epireyn/niri-flake"
+url   = "gh:epireyn/niri-flake"
+group = "desktop"
 
 [inputs.qml-niri]
 url     = "gh:imiric/qml-niri/main"
 follows = { quickshell = "quickshell" }
+group   = "desktop"
 
 [inputs.users]
-url = "local:PBMINE/priv-modules"
-dir = "users"
+url   = "local:PBMINE/priv-modules"
+dir   = "users"
+group = "private"
 
 [inputs.apps]
-url = "local:PBMINE/priv-modules"
-dir = "apps"
+url   = "local:PBMINE/priv-modules"
+dir   = "apps"
+group = "private"
 
 [inputs.matugen]
-url = "gh:InioX/Matugen"
+url   = "gh:InioX/Matugen"
+group = "desktop"
 
 [inputs.bootvine]
-url = "cb:wvhulle/bootvine"
+url   = "cb:wvhulle/bootvine"
+group = "system"
 
 [inputs.quadra-roblox]
-url = "gh:QuadraHQ/Quadra"
+url   = "gh:QuadraHQ/Quadra"
+group = "gaming"
 
 [inputs.rs-pug]
-url = "gh:JustRoccat/rs-pug"
+url   = "gh:JustRoccat/rs-pug"
+group = "media"
 
 [inputs.luau-lsp-latest]
 url        = "gh:JohnnyMorganz/luau-lsp"
 type       = "fetch"
 submodules = true
+group      = "development"
 
 [inputs.nix-index-database]
-url = "gh:nix-community/nix-index-database"
+url   = "gh:nix-community/nix-index-database"
+group = "nix"
 
 [inputs.iets]
 url            = "gh:numtide/iets"
 exclude_follow = ["nixpkgs"]
+group          = "nix"
 
 [inputs.ncro]
-url = "gh:manic-systems/ncro"
+url   = "gh:manic-systems/ncro"
+group = "nix"
