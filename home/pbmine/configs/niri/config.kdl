@@ -341,6 +341,14 @@ window-rule {
         blur true
     }
 }
+
+window-rule {
+    match app-id="^dev.noctalia.luciole"
+    background-effect {
+        blur true
+    }
+}
+
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {

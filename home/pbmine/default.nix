@@ -13,6 +13,7 @@ in
     ./modules/applications/flatpak.nix
     ./modules/applications/nixcord.nix
     ./modules/desktop/matugen
+    ./modules/desktop/luciole
     ./modules/desktop/niri
     ./modules/desktop/quickshell
     ./modules/development/ghostty
@@ -46,6 +47,10 @@ in
       name = "Adwaita-dark";
       package = pkgs.gnome-themes-extra;
     };
+    iconTheme = {
+      name = "Tela-dark";
+      package = pkgs.tela-icon-theme;
+    };
     gtk3.extraConfig = {
       gtk-application-prefer-dark-theme = 1;
     };
@@ -59,6 +64,7 @@ in
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
       gtk-theme = "Adwaita-dark";
+      icon-theme = "Tela-dark";
     };
   };
 
@@ -92,16 +98,6 @@ in
     enable = true;
     settings = {
       line_break.disabled = true;
-    };
-  };
-
-  programs.luciole = {
-    enable = true;
-    settings = {
-      browser = {
-        view_mode = "grid";
-        show_hidden = false;
-      };
     };
   };
 
