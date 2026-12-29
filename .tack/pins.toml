@@ -97,8 +97,9 @@ exclude_follow = ["nixpkgs"]
 group          = "nix"
 
 [inputs.niri]
-url   = "gh:epireyn/niri-flake"
-group = "desktop"
+url            = "gh:epireyn/niri-flake"
+exclude_follow = ["nixpkgs"]
+group          = "desktop"
 
 [inputs.qml-niri]
 url     = "gh:imiric/qml-niri/main"
@@ -151,5 +152,6 @@ url   = "gh:manic-systems/ncro"
 group = "nix"
 
 [inputs.luciole]
-url   = "gh:noctalia-dev/luciole/cachix"
-group = "desktop"
+url            = "gh:noctalia-dev/luciole/cachix"
+exclude_follow = ["nixpkgs"]
+group          = "desktop"

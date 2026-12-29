@@ -26,7 +26,7 @@
   # Programs require for home to work
   programs.niri = {
     enable = true;
-    package = pkgs.niri-unstable;
+    package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;
   };
 
   programs.fish.enable = true;
