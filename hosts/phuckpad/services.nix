@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ inputs, pkgs, lib, ... }:
 {
 
   # systemD services
@@ -13,6 +13,8 @@
 
   # Better keyring
   services.oo7.enable = true;
+
+  services.gnome.gnome-keyring.enable = lib.mkForce false;
 
   services.fwupd.enable = true;
 
