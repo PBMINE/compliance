@@ -33,9 +33,9 @@
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
     "ref": "HEAD",
-    "rev": "68304c451850c5adf5551e823f50b29d127a85f1",
-    "narHash": "sha256-EctL5nGSF+IOB2uHyJJFmbsLsfRR+eIgCCGZJri30a8=",
-    "lastModified": 1798550920
+    "rev": "98e4c20ec7e319b353a14d6b47afe91cbaf51377",
+    "narHash": "sha256-47ETPeKDhwLWqtxYAXGI6gzqufcvlRqbMLZQSWwEjIM=",
+    "lastModified": 1798564384
   },
   "crane": {
     "type": "github",
