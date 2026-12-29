@@ -6,6 +6,7 @@
     "home-manager": "github:nix-community/home-manager",
     "iets": "github:numtide/iets",
     "luau-lsp-latest": "github:JohnnyMorganz/luau-lsp",
+    "luciole": "github:noctalia-dev/luciole/cachix",
     "matugen": "github:InioX/Matugen",
     "ncro": "github:manic-systems/ncro",
     "niri": "github:epireyn/niri-flake",
@@ -32,17 +33,17 @@
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
     "ref": "HEAD",
-    "rev": "4a26c15102a6a94353d7ee74a5400f0a136174c8",
-    "narHash": "sha256-Z2coxCVYKTYGm8ZJl9zNqIS0Jq5bVGS6E2k1c6FWAWo=",
-    "lastModified": 1798465387
+    "rev": "7cf786b3807847cae0494f33c752717a0459644e",
+    "narHash": "sha256-A0ESj4BbDLrzy1D78Gr1xDhLa6g8S39OZIptwSQ/S/g=",
+    "lastModified": 1798480234
   },
   "crane": {
     "type": "github",
     "owner": "ipetkov",
     "repo": "crane",
-    "rev": "d998cece3aa3e1b6bbb405f361af53b7e3682406",
-    "narHash": "sha256-u1XjFo2JhkMnUTMTEdR1GiI5LOnFJf24fobt1D9U9OQ=",
-    "lastModified": 1797383977
+    "rev": "d34be037e76a38deabf3b0e5605781e667f806f0",
+    "narHash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU=",
+    "lastModified": 1797626930
   },
   "default": {
     "type": "github",
@@ -81,18 +82,18 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
-    "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
-    "lastModified": 1798411770,
+    "rev": "eb92f53d53ba13dfb5066c8441e845a808005fd5",
+    "narHash": "sha256-3JEi7V0iguDOFAt252uRymEme2RdtOt9zOkLywt3ktw=",
+    "lastModified": 1798514847,
     "public": true
   },
   "iets": {
     "type": "github",
     "owner": "numtide",
     "repo": "iets",
-    "rev": "c258b517b760eb36b4ae896dd2f62e6f2aeccaf7",
-    "narHash": "sha256-gp0ECAbImUJUiodQ1NKwpYDdgqI7ySq7q/cJ5MITXHY=",
-    "lastModified": 1798416646,
+    "rev": "e410424fee61efc2a09ed5d253934e6868343cb5",
+    "narHash": "sha256-K78poJfyL6q8E205WgIg623ZjBBRMxKFZeI1Bb09NNk=",
+    "lastModified": 1798510805,
     "public": true
   },
   "luau-lsp-latest": {
@@ -103,6 +104,15 @@
     "narHash": "sha256-NXkJjL35B8Mwmn635Pc1XRmauudGB+D5aMjhuX9Cgoo=",
     "lastModified": 1798200556,
     "submodules": true
+  },
+  "luciole": {
+    "type": "github",
+    "owner": "noctalia-dev",
+    "repo": "luciole",
+    "rev": "d664822f8de220b2b9262e0adf960dabed0460b1",
+    "narHash": "sha256-ce6qI5kSgEwhtVjfm6Hf9IRg2iPSXB5HSNiNTEXI/gY=",
+    "lastModified": 1798345921,
+    "public": true
   },
   "matugen": {
     "type": "github",
@@ -126,9 +136,9 @@
     "type": "github",
     "owner": "epireyn",
     "repo": "niri-flake",
-    "rev": "39604eef91b7c22bd0d0757828b426a881e8d818",
-    "narHash": "sha256-BuiuyYLah9ftRlAArbpTGAULya8cNwNYd/IkWWUwtus=",
-    "lastModified": 1798388289,
+    "rev": "1f2a110c38a5ae6681e21689f6b7dc9b833f63ea",
+    "narHash": "sha256-YyYZRC6XfyW3SoPKU+8LXCHZPIia+mVYHx37fClb2XQ=",
+    "lastModified": 1798484839,
     "public": true
   },
   "nix-flatpak": {
@@ -189,9 +199,9 @@
     "type": "github",
     "owner": "QuadraHQ",
     "repo": "Quadra",
-    "rev": "6b661b47a17aa27c038952e4d0eb186cb81abf8b",
-    "narHash": "sha256-hYgtLURGfTKaS1wxhYiebVI4WG6C58OL7ET7l07jQLY=",
-    "lastModified": 1797898961,
+    "rev": "91311fc990f1afa3126df65f17276b912137efb9",
+    "narHash": "sha256-nV4ZCFiS5UQacg4/HzBSNIPTT0jBIkUcQKGYA+8N7m0=",
+    "lastModified": 1798510252,
     "public": true
   },
   "quickshell": {

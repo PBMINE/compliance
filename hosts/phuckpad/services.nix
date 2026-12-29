@@ -1,3 +1,4 @@
+{ inputs, pkgs, ... }:
 {
 
   # systemD services
@@ -9,6 +10,9 @@
   services.upower.enable = true; # Enable it for Quickshell to access it
 
   services.gvfs.enable = true;
+
+  # Better keyring
+  services.oo7.enable = true;
 
   services.fwupd.enable = true;
 
@@ -55,4 +59,44 @@
     enable = true;
     fileSystems = [ "/" ];
   };
+
+  xdg.portal =
+    let
+      inherit (pkgs.stdenv.hostPlatform) system;
+    in
+    {
+      enable = true;
+
+      extraPortals = [
+        inputs.luciole.packages.${system}.default
+        pkgs.xdg-desktop-portal-gtk
+      ];
+
+      config = {
+        common = {
+          default = [ "gtk" ];
+
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "luciole"
+            "gtk"
+          ];
+        };
+
+        niri = {
+          default = [
+            "gnome"
+            "gtk"
+          ];
+
+          "org.freedesktop.impl.portal.Access" = [ "gtk" ];
+          "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
+          "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
+
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "luciole"
+            "gtk"
+          ];
+        };
+      };
+    };
 }

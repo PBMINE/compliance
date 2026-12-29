@@ -16,17 +16,21 @@
         }
 
         {
-          url = "https://mirror.sjtu.edu.cn/nix-channels/store";
-          priority = 10;
-          public_key = "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=";
-        }
-
-        {
           url = "https://mirrors.ustc.edu.cn/nix-channels/store";
           priority = 10;
           public_key = "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=";
         }
 
+        {
+          url = "https://mirror.sjtu.edu.cn/nix-channels/store";
+          priority = 10;
+          public_key = "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=";
+        }
+        {
+          url = "https://noctalia.cachix.org";
+          priority = 20;
+          public_key = "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=";
+        }
         {
           url = "https://nix-community.cachix.org";
           priority = 20;
@@ -37,6 +41,12 @@
           url = "https://cache.numtide.com";
           priority = 20;
           public_key = "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=";
+        }
+
+        {
+          url = "https://niri-epireyn.cachix.org";
+          priority = 20;
+          public_key = "niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA=";
         }
 
         {

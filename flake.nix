@@ -41,6 +41,7 @@
                 nixcord.homeModules.nixcord
                 nix-flatpak.homeManagerModules.nix-flatpak
                 nvf.homeModules.default
+                luciole.homeModules.default
                 apps.homeModules.davinci-resolve-studio
                 nix-index-database.homeModules.default
                 ./home/pbmine

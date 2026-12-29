@@ -149,3 +149,7 @@ group          = "nix"
 [inputs.ncro]
 url   = "gh:manic-systems/ncro"
 group = "nix"
+
+[inputs.luciole]
+url   = "gh:noctalia-dev/luciole/cachix"
+group = "desktop"

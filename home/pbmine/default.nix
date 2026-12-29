@@ -66,7 +66,6 @@ in
   home.packages = with pkgs; [
     pwvucontrol
     pfetch-rs
-    nautilus
     krita
     # Opencode DOES have HM but not right now!
     android-tools
@@ -93,6 +92,16 @@ in
     enable = true;
     settings = {
       line_break.disabled = true;
+    };
+  };
+
+  programs.luciole = {
+    enable = true;
+    settings = {
+      browser = {
+        view_mode = "grid";
+        show_hidden = false;
+      };
     };
   };
 
