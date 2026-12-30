@@ -91,18 +91,18 @@
     "type": "github",
     "owner": "numtide",
     "repo": "iets",
-    "rev": "01813b8bf3d526b8ac8316b35406c47ca18754af",
-    "narHash": "sha256-S3kxRq9HF76Fra8sOrZSoAbdF46YgWL/7QxCFh/CRrQ=",
-    "lastModified": 1798636500,
+    "rev": "1fe330ab5b2fec10f1ddc5f829813f232186734c",
+    "narHash": "sha256-BxdzWYdjqrJhcIlugvNg/sWakgQZqGlAap3UR4TIp78=",
+    "lastModified": 1798678242,
     "public": true
   },
   "luau-lsp-latest": {
     "type": "git",
     "url": "https://github.com/JohnnyMorganz/luau-lsp.git",
     "ref": "HEAD",
-    "rev": "e9088064488d411ba20a41a17ac349fbcc86135e",
-    "narHash": "sha256-NXkJjL35B8Mwmn635Pc1XRmauudGB+D5aMjhuX9Cgoo=",
-    "lastModified": 1798200556,
+    "rev": "9d35090d3a91ff1b4b86e4ddf7dc2e7960d5be51",
+    "narHash": "sha256-EhWnAF3X/56hY3+sPr1UF0reXbPWcWLAFEqJvsIMIMg=",
+    "lastModified": 1798698370,
     "submodules": true
   },
   "luciole": {
@@ -136,9 +136,9 @@
     "type": "github",
     "owner": "epireyn",
     "repo": "niri-flake",
-    "rev": "0c99177dc9afaf22caad200af619dfc95f0eccf0",
-    "narHash": "sha256-MnJj0EM6jFeeqtBiXdl4e+W1PL3iuvcKCgUfQntmpIY=",
-    "lastModified": 1798646328,
+    "rev": "00a5ee45ab968e6e92221899b347794a3c80422a",
+    "narHash": "sha256-m4txCigDYB4kwxKzt5k+e1AcL4vxhtal9x5NHNKc2j4=",
+    "lastModified": 1798668113,
     "public": true
   },
   "nix-flatpak": {

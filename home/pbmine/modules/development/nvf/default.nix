@@ -7,6 +7,8 @@
 let
   luauLsp = pkgs.callPackage ./packages/luau-lsp.nix { inherit inputs; };
   rojo = pkgs.callPackage ./packages/rojo.nix { };
+  selenePatched = pkgs.callPackage ./packages/selene.nix { };
+  styluaPatched = pkgs.callPackage ./packages/stylua.nix { };
   customPlugins = pkgs.callPackage ./packages/nvim-plugins.nix { };
 in
 {
@@ -45,7 +47,8 @@ in
         extraPackages = with pkgs; [
           luauLsp
           rojo
-          selene
+          selenePatched
+          styluaPatched
           imagemagick
           ghostscript
         ];
@@ -115,6 +118,11 @@ in
             setupOpts = {
               formatters_by_ft = {
                 luau = [ "stylua" ];
+              };
+              formatters = {
+                stylua = {
+                  command = lib.mkForce "${styluaPatched}/bin/stylua";
+                };
               };
             };
             presets = {

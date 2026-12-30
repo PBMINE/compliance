@@ -1,0 +1,121 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index e4f182c..fc2862b 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -368,9 +368,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "full_moon"
+-version = "3.1.0"
++version = "3.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e93b034e105ab618e1834ee44b734e4012c66e687d673b6754a2d676b38b6ac3"
++checksum = "8743fb71b33b7cf2eef6f3df6565df56443a3e29be2fb35e808a417a9fbc72c9"
+ dependencies = [
+  "bytecount",
+  "cfg-if",
+diff --git a/selene-lib/src/ast_util/scopes.rs b/selene-lib/src/ast_util/scopes.rs
+index b339b9e..7a130af 100644
+--- a/selene-lib/src/ast_util/scopes.rs
++++ b/selene-lib/src/ast_util/scopes.rs
+@@ -11,7 +11,10 @@ use full_moon::{
+ };
+ 
+ #[cfg(feature = "roblox")]
+-use full_moon::ast::luau::{ConditionBinding, ConstAssignment, ConstFunction};
++use full_moon::ast::luau::{
++    ConditionBinding, ConstAssignment, ConstFunction, ExportedConstAssignment, ExportedFunction,
++    ExportedLocalAssignment,
++};
+ use id_arena::{Arena, Id};
+ 
+ use crate::ast_util::extract_static_token;
+@@ -147,6 +150,7 @@ pub struct Variable {
+     pub references: Vec<Id<Reference>>,
+     pub shadowed: Option<Id<Variable>>,
+     pub is_self: bool,
++    pub is_exported: bool,
+     pub value: Option<AssignedValue>,
+ }
+ 
+@@ -1163,6 +1167,51 @@ impl Visitor for ScopeVisitor {
+         self.close_scope();
+     }
+ 
++    #[cfg(feature = "roblox")]
++    fn visit_exported_function(&mut self, exported_function: &ExportedFunction) {
++        self.define_name_full_with_variable(
++            &exported_function.name().token().to_string(),
++            range(exported_function.name()),
++            range(exported_function.name()),
++            Variable {
++                is_exported: true,
++                ..Variable::default()
++            },
++        );
++        self.open_scope(exported_function.body());
++    }
++
++    #[cfg(feature = "roblox")]
++    fn visit_exported_const_assignment_end(
++        &mut self,
++        exported: &ExportedConstAssignment,
++    ) {
++        for name in exported.const_assignment().names() {
++            let name_str = name.token().to_string();
++            if let Some((var_id, _)) = self.find_variable(&name_str) {
++                self.scope_manager.variables[var_id].is_exported = true;
++            }
++        }
++    }
++
++    #[cfg(feature = "roblox")]
++    fn visit_exported_local_assignment_end(
++        &mut self,
++        exported: &ExportedLocalAssignment,
++    ) {
++        for name in exported.local_assignment().names() {
++            let name_str = name.token().to_string();
++            if let Some((var_id, _)) = self.find_variable(&name_str) {
++                self.scope_manager.variables[var_id].is_exported = true;
++            }
++        }
++    }
++
++    #[cfg(feature = "roblox")]
++    fn visit_exported_function_end(&mut self, _: &ExportedFunction) {
++        self.close_scope();
++    }
++
+     fn visit_numeric_for(&mut self, numeric_for: &ast::NumericFor) {
+         let variable_range = (
+             numeric_for
+diff --git a/selene-lib/src/ast_util/visit_nodes.rs b/selene-lib/src/ast_util/visit_nodes.rs
+index d993c15..6f7b736 100644
+--- a/selene-lib/src/ast_util/visit_nodes.rs
++++ b/selene-lib/src/ast_util/visit_nodes.rs
+@@ -102,6 +102,9 @@ make_node_visitor!({
+     #[cfg(feature = "roblox")] {
+         visit_compound_assignment(CompoundAssignment),
+         visit_compound_op(CompoundOp),
++        visit_exported_const_assignment(ExportedConstAssignment),
++        visit_exported_function(ExportedFunction),
++        visit_exported_local_assignment(ExportedLocalAssignment),
+         visit_exported_type_declaration(ExportedTypeDeclaration),
+         visit_generic_declaration(GenericDeclaration),
+         visit_indexed_type_info(IndexedTypeInfo),
+diff --git a/selene-lib/src/lints/unused_variable.rs b/selene-lib/src/lints/unused_variable.rs
+index 93e95f4..06286bd 100644
+--- a/selene-lib/src/lints/unused_variable.rs
++++ b/selene-lib/src/lints/unused_variable.rs
+@@ -58,7 +58,9 @@ impl Lint for UnusedVariableLint {
+             .scope_manager
+             .variables
+             .iter()
+-            .filter(|(_, variable)| !self.ignore_pattern.is_match(&variable.name))
++            .filter(|(_, variable)| {
++                !self.ignore_pattern.is_match(&variable.name) && !variable.is_exported
++            })
+         {
+             if context.standard_library.global_has_fields(&variable.name) {
+                 continue;

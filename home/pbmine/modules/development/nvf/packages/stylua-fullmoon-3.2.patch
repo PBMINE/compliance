@@ -1,0 +1,288 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 6ecb67e..f558eb7 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -395,9 +395,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "full_moon"
+-version = "3.1.0"
++version = "3.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e93b034e105ab618e1834ee44b734e4012c66e687d673b6754a2d676b38b6ac3"
++checksum = "8743fb71b33b7cf2eef6f3df6565df56443a3e29be2fb35e808a417a9fbc72c9"
+ dependencies = [
+  "bytecount",
+  "cfg-if",
+diff --git a/src/formatters/block.rs b/src/formatters/block.rs
+index 12d0ef5..ca1ebbf 100644
+--- a/src/formatters/block.rs
++++ b/src/formatters/block.rs
+@@ -441,6 +441,27 @@ fn stmt_remove_leading_newlines(stmt: Stmt) -> Stmt {
+             }
+         }
+ 
++        #[cfg(feature = "luau")]
++        Stmt::ExportedConstAssignment(exported) => update_first_token!(
++            ExportedConstAssignment,
++            exported,
++            exported.export_token(),
++            with_export_token
++        ),
++        #[cfg(feature = "luau")]
++        Stmt::ExportedLocalAssignment(exported) => update_first_token!(
++            ExportedLocalAssignment,
++            exported,
++            exported.export_token(),
++            with_export_token
++        ),
++        #[cfg(feature = "luau")]
++        Stmt::ExportedFunction(exported) => update_first_token!(
++            ExportedFunction,
++            exported,
++            exported.export_token(),
++            with_export_token
++        ),
+         #[cfg(feature = "luau")]
+         Stmt::ExportedTypeDeclaration(exported_type_declaration) => update_first_token!(
+             ExportedTypeDeclaration,
+diff --git a/src/formatters/luau.rs b/src/formatters/luau.rs
+index 1c68a64..15c3f86 100644
+--- a/src/formatters/luau.rs
++++ b/src/formatters/luau.rs
+@@ -4,7 +4,9 @@ use crate::{
+     },
+     fmt_symbol,
+     formatters::{
+-        assignment::hang_equal_token,
++        assignment::{
++            format_const_assignment_no_trivia, format_local_assignment_no_trivia, hang_equal_token,
++        },
+         expression::format_expression,
+         functions::format_function_body,
+         general::{
+@@ -26,7 +28,8 @@ use crate::{
+ };
+ use full_moon::ast::{
+     luau::{
+-        ConditionBinding, ExportedTypeDeclaration, ExportedTypeFunction, GenericDeclaration,
++        ConditionBinding, ExportedConstAssignment, ExportedFunction, ExportedLocalAssignment,
++        ExportedTypeDeclaration, ExportedTypeFunction, GenericDeclaration,
+         GenericDeclarationParameter, GenericParameterInfo, IndexedTypeInfo, LuauAttribute,
+         TypeArgument, TypeAssertion, TypeDeclaration, TypeField, TypeFieldKey, TypeFunction,
+         TypeInfo, TypeInstantiation, TypeIntersection, TypeSpecifier, TypeUnion,
+@@ -1659,6 +1662,139 @@ pub fn format_exported_type_function(
+         .with_type_function(type_function)
+ }
+ 
++#[cfg(feature = "luau")]
++pub fn format_exported_const_assignment(
++    ctx: &Context,
++    exported_const_assignment: &ExportedConstAssignment,
++    shape: Shape,
++) -> ExportedConstAssignment {
++    let shape = shape.reset();
++    let leading_trivia = vec![create_indent_trivia(ctx, shape)];
++
++    let export_token = format_symbol(
++        ctx,
++        exported_const_assignment.export_token(),
++        &TokenReference::new(
++            vec![],
++            Token::new(TokenType::Identifier {
++                identifier: "export".into(),
++            }),
++            vec![Token::new(TokenType::spaces(1))],
++        ),
++        shape,
++    )
++    .update_leading_trivia(FormatTriviaType::Append(leading_trivia));
++
++    let const_assignment = format_const_assignment_no_trivia(
++        ctx,
++        exported_const_assignment.const_assignment(),
++        shape + 7, // 7 = "export "
++    )
++    .update_trivia(
++        FormatTriviaType::NoChange,
++        FormatTriviaType::Append(vec![create_newline_trivia(ctx)]),
++    );
++
++    exported_const_assignment
++        .to_owned()
++        .with_export_token(export_token)
++        .with_const_assignment(const_assignment)
++}
++
++#[cfg(feature = "luau")]
++pub fn format_exported_local_assignment(
++    ctx: &Context,
++    exported_local_assignment: &ExportedLocalAssignment,
++    shape: Shape,
++) -> ExportedLocalAssignment {
++    let shape = shape.reset();
++    let leading_trivia = vec![create_indent_trivia(ctx, shape)];
++
++    let export_token = format_symbol(
++        ctx,
++        exported_local_assignment.export_token(),
++        &TokenReference::new(
++            vec![],
++            Token::new(TokenType::Identifier {
++                identifier: "export".into(),
++            }),
++            vec![Token::new(TokenType::spaces(1))],
++        ),
++        shape,
++    )
++    .update_leading_trivia(FormatTriviaType::Append(leading_trivia));
++
++    let local_assignment = format_local_assignment_no_trivia(
++        ctx,
++        exported_local_assignment.local_assignment(),
++        shape + 7, // 7 = "export "
++    )
++    .update_trivia(
++        FormatTriviaType::NoChange,
++        FormatTriviaType::Append(vec![create_newline_trivia(ctx)]),
++    );
++
++    exported_local_assignment
++        .to_owned()
++        .with_export_token(export_token)
++        .with_local_assignment(local_assignment)
++}
++
++#[cfg(feature = "luau")]
++pub fn format_exported_function(
++    ctx: &Context,
++    exported_function: &ExportedFunction,
++    shape: Shape,
++) -> ExportedFunction {
++    let leading_trivia = vec![create_indent_trivia(ctx, shape)];
++    let trailing_trivia = vec![create_newline_trivia(ctx)];
++    let function_definition_trivia = vec![create_function_definition_trivia(ctx)];
++
++    let mut attributes: Vec<_> = exported_function
++        .attributes()
++        .map(|attribute| format_luau_attribute(ctx, attribute, shape))
++        .collect();
++    if let Some(first) = attributes.first_mut() {
++        *first = first
++            .clone()
++            .update_leading_trivia(FormatTriviaType::Append(leading_trivia.clone()));
++    }
++    let export_leading = if attributes.is_empty() {
++        leading_trivia.clone()
++    } else {
++        vec![]
++    };
++
++    let export_token = format_symbol(
++        ctx,
++        exported_function.export_token(),
++        &TokenReference::new(
++            vec![],
++            Token::new(TokenType::Identifier {
++                identifier: "export".into(),
++            }),
++            vec![Token::new(TokenType::spaces(1))],
++        ),
++        shape,
++    )
++    .update_leading_trivia(FormatTriviaType::Append(export_leading));
++    let function_token = fmt_symbol!(ctx, exported_function.function_token(), "function ", shape);
++    let formatted_name = format_token_reference(ctx, exported_function.name(), shape)
++        .update_trailing_trivia(FormatTriviaType::Append(function_definition_trivia));
++
++    let shape = shape + (7 + 9 + strip_trivia(&formatted_name).to_string().len()); // 7 = "export ", 9 = "function "
++    let function_body = format_function_body(ctx, exported_function.body(), shape)
++        .update_trailing_trivia(FormatTriviaType::Append(trailing_trivia));
++
++    exported_function
++        .to_owned()
++        .with_attributes(attributes)
++        .with_export_token(export_token)
++        .with_function_token(function_token)
++        .with_name(formatted_name)
++        .with_body(function_body)
++}
++
+ pub fn const_keyword_token_ref() -> TokenReference {
+     TokenReference::new(
+         vec![],
+diff --git a/src/formatters/stmt.rs b/src/formatters/stmt.rs
+index 8db7a81..6e14ecc 100644
+--- a/src/formatters/stmt.rs
++++ b/src/formatters/stmt.rs
+@@ -8,6 +8,7 @@ use crate::formatters::functions::format_const_function;
+ use crate::formatters::goto::{format_goto, format_goto_no_trivia, format_label};
+ #[cfg(feature = "luau")]
+ use crate::formatters::luau::{
++    format_exported_const_assignment, format_exported_function, format_exported_local_assignment,
+     format_exported_type_declaration, format_exported_type_function, format_if_condition_binding,
+     format_type_declaration_stmt, format_type_function_stmt, format_type_specifier,
+     if_condition_binding_width,
+@@ -1359,6 +1360,52 @@ pub(crate) mod stmt_block {
+                 Stmt::ConstFunction(Box::new(const_function.to_owned().with_body(body)))
+             }
+             #[cfg(feature = "luau")]
++            Stmt::ExportedConstAssignment(exported) => {
++                let expressions = exported
++                    .const_assignment()
++                    .expressions()
++                    .pairs()
++                    .map(|pair| {
++                        pair.to_owned().map(|expression| {
++                            format_expression_block(ctx, &expression, block_shape)
++                        })
++                    })
++                    .collect();
++                Stmt::ExportedConstAssignment(Box::new(
++                    exported
++                        .to_owned()
++                        .with_const_assignment(
++                            exported.const_assignment().to_owned().with_expressions(expressions),
++                        ),
++                ))
++            }
++            #[cfg(feature = "luau")]
++            Stmt::ExportedLocalAssignment(exported) => {
++                let expressions = exported
++                    .local_assignment()
++                    .expressions()
++                    .pairs()
++                    .map(|pair| {
++                        pair.to_owned().map(|expression| {
++                            format_expression_block(ctx, &expression, block_shape)
++                        })
++                    })
++                    .collect();
++                Stmt::ExportedLocalAssignment(Box::new(
++                    exported
++                        .to_owned()
++                        .with_local_assignment(
++                            exported.local_assignment().to_owned().with_expressions(expressions),
++                        ),
++                ))
++            }
++            #[cfg(feature = "luau")]
++            Stmt::ExportedFunction(exported) => {
++                let block = format_block(ctx, exported.body().block(), block_shape);
++                let body = exported.body().to_owned().with_block(block);
++                Stmt::ExportedFunction(Box::new(exported.to_owned().with_body(body)))
++            }
++            #[cfg(feature = "luau")]
+             Stmt::ExportedTypeDeclaration(node) => Stmt::ExportedTypeDeclaration(node.to_owned()),
+             #[cfg(feature = "luau")]
+             Stmt::TypeDeclaration(node) => Stmt::TypeDeclaration(node.to_owned()),
+@@ -1412,6 +1459,9 @@ pub fn format_stmt(ctx: &Context, stmt: &Stmt, shape: Shape) -> Stmt {
+         #[cfg(any(feature = "luau", feature = "cfxlua"))] CompoundAssignment = format_compound_assignment,
+         #[cfg(feature = "luau")] ConstAssignment = format_const_assignment,
+         #[cfg(feature = "luau")] ConstFunction = format_const_function,
++        #[cfg(feature = "luau")] ExportedConstAssignment = format_exported_const_assignment,
++        #[cfg(feature = "luau")] ExportedLocalAssignment = format_exported_local_assignment,
++        #[cfg(feature = "luau")] ExportedFunction = format_exported_function,
+         #[cfg(feature = "luau")] ExportedTypeDeclaration = format_exported_type_declaration,
+         #[cfg(feature = "luau")] TypeDeclaration = format_type_declaration_stmt,
+         #[cfg(feature = "luau")] ExportedTypeFunction = format_exported_type_function,
