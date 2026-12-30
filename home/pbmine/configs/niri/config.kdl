@@ -170,6 +170,8 @@ layout {
     }
 
     background-color "transparent"
+
+    fullscreen-backdrop-color "transparent"
     // You can also add a border. It's similar to the focus ring, but always visible.
     border {
         // The settings are the same as for the focus ring.

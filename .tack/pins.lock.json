@@ -33,9 +33,9 @@
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
     "ref": "HEAD",
-    "rev": "98e4c20ec7e319b353a14d6b47afe91cbaf51377",
-    "narHash": "sha256-47ETPeKDhwLWqtxYAXGI6gzqufcvlRqbMLZQSWwEjIM=",
-    "lastModified": 1798564384
+    "rev": "9478f1d8cacd2559ee7ce996f9a8a66780d06d50",
+    "narHash": "sha256-iwhK/AsMhuIp1ZwNscGFWxqy1CrIjLYArxoiTntZ2Oc=",
+    "lastModified": 1798572498
   },
   "crane": {
     "type": "github",
@@ -82,18 +82,18 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "0b8ed64e63c69c08426845e583ea89c4f117bb5f",
-    "narHash": "sha256-ne9AGKDSeXO0wPx9gVxiqzxYqrwkGW2SnZK8N5KFZOU=",
-    "lastModified": 1798560109,
+    "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
+    "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
+    "lastModified": 1798625128,
     "public": true
   },
   "iets": {
     "type": "github",
     "owner": "numtide",
     "repo": "iets",
-    "rev": "e410424fee61efc2a09ed5d253934e6868343cb5",
-    "narHash": "sha256-K78poJfyL6q8E205WgIg623ZjBBRMxKFZeI1Bb09NNk=",
-    "lastModified": 1798510805,
+    "rev": "01813b8bf3d526b8ac8316b35406c47ca18754af",
+    "narHash": "sha256-S3kxRq9HF76Fra8sOrZSoAbdF46YgWL/7QxCFh/CRrQ=",
+    "lastModified": 1798636500,
     "public": true
   },
   "luau-lsp-latest": {
@@ -136,9 +136,9 @@
     "type": "github",
     "owner": "epireyn",
     "repo": "niri-flake",
-    "rev": "10122c0b4f2afefa0f9c3441556a258ef768d427",
-    "narHash": "sha256-qs+7mPL0hOX/iZ9q0iaDTRpHzB/lk4ka3ARPzp3NSq8=",
-    "lastModified": 1798542010,
+    "rev": "0c99177dc9afaf22caad200af619dfc95f0eccf0",
+    "narHash": "sha256-MnJj0EM6jFeeqtBiXdl4e+W1PL3iuvcKCgUfQntmpIY=",
+    "lastModified": 1798646328,
     "public": true
   },
   "nix-flatpak": {
@@ -172,9 +172,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
-    "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
-    "lastModified": 1798465808,
+    "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+    "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
+    "lastModified": 1798585937,
     "public": true
   },
   "nvf": {
