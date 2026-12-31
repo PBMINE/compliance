@@ -26,8 +26,8 @@ PanelWindow {
         radius: panel.radius
     }
 
-    implicitWidth: 1024
-    implicitHeight: 47
+    implicitWidth: root.screen ? Math.round(root.screen.width * 0.60) : 0
+    implicitHeight: root.screen ? Math.round(root.screen.height * 0.045) : 0
 
     property color surfaceColor: Qt.alpha(Theme.Matugen.md3.surface, 0.92)
     property color foregroundColor: Theme.Matugen.md3.on_surface
