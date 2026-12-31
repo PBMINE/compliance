@@ -136,9 +136,9 @@
     "type": "github",
     "owner": "epireyn",
     "repo": "niri-flake",
-    "rev": "00a5ee45ab968e6e92221899b347794a3c80422a",
-    "narHash": "sha256-m4txCigDYB4kwxKzt5k+e1AcL4vxhtal9x5NHNKc2j4=",
-    "lastModified": 1798668113,
+    "rev": "9d6aaee94afac8cff2ed61c1696a0c7dfa47ee8c",
+    "narHash": "sha256-07pa2vqDVq9VHvvN5iN5K4nupw5okQzNCty44DquZlo=",
+    "lastModified": 1798713980,
     "public": true
   },
   "nix-flatpak": {
@@ -199,9 +199,9 @@
     "type": "github",
     "owner": "QuadraHQ",
     "repo": "Quadra",
-    "rev": "91311fc990f1afa3126df65f17276b912137efb9",
-    "narHash": "sha256-nV4ZCFiS5UQacg4/HzBSNIPTT0jBIkUcQKGYA+8N7m0=",
-    "lastModified": 1798510252,
+    "rev": "7979a493fadbce4bc432b6d3adadd35a350c09db",
+    "narHash": "sha256-tBvN5TLgEAYsKKjjJkb8f1mntO/JpW4cL0bZAPQad/o=",
+    "lastModified": 1798715002,
     "public": true
   },
   "quickshell": {

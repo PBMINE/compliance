@@ -91,6 +91,7 @@ in
     virt-viewer
     dix
     rom
+    tty-clock
     deadlock-mod-manager
   ];
 
