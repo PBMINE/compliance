@@ -92,6 +92,7 @@ in
     dix
     rom
     tty-clock
+    cowsay
     deadlock-mod-manager
   ];
 
