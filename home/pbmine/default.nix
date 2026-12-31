@@ -6,6 +6,7 @@ let
     quadra = inputs.quadra-roblox.packages.${system}.default;
     matugen = inputs.matugen.packages.${system}.default;
     rs-pug = inputs.rs-pug.packages.${system}.rs-pug;
+    bedrockonlinux = inputs.bedrockonlinux.packages.${system}.default;
   };
 in
 {
@@ -94,6 +95,7 @@ in
     tty-clock
     cowsay
     deadlock-mod-manager
+    flakePackages.bedrockonlinux
   ];
 
   programs.starship = {

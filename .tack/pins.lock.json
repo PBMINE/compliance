@@ -1,6 +1,7 @@
 {
   "$declared": {
     "apps": "git+http://192.168.1.52/PBMINE/priv-modules",
+    "bedrockonlinux": "github:Wyze3306/BedrockOnLinux",
     "bootvine": "git+https://codeberg.org/wvhulle/bootvine",
     "disko": "github:nix-community/disko/latest",
     "home-manager": "github:nix-community/home-manager",
@@ -28,6 +29,15 @@
     "rev": "d8ae41832249e902836e89c4ae3472db020dd548",
     "narHash": "sha256-HqcKuuzWd4sbMZYLKLVyATcXvmRdHMVwXFMrdWBlqqo=",
     "lastModified": 1798283484
+  },
+  "bedrockonlinux": {
+    "type": "github",
+    "owner": "Wyze3306",
+    "repo": "BedrockOnLinux",
+    "rev": "8e1e0fd8246e9bc52c3f9aa21bef58fd3095ba0a",
+    "narHash": "sha256-jnRachDKv7A3CvJWEwFKhnLErBh1N8xuhdD1Y/3EJUY=",
+    "lastModified": 1798559936,
+    "public": true
   },
   "bootvine": {
     "type": "git",
@@ -82,9 +92,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
-    "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
-    "lastModified": 1798625128,
+    "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
+    "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
+    "lastModified": 1798734104,
     "public": true
   },
   "iets": {
@@ -100,18 +110,18 @@
     "type": "git",
     "url": "https://github.com/JohnnyMorganz/luau-lsp.git",
     "ref": "HEAD",
-    "rev": "9d35090d3a91ff1b4b86e4ddf7dc2e7960d5be51",
-    "narHash": "sha256-EhWnAF3X/56hY3+sPr1UF0reXbPWcWLAFEqJvsIMIMg=",
-    "lastModified": 1798698370,
+    "rev": "2b12226557aa0d61fecf9a15a1975e4a28739e5e",
+    "narHash": "sha256-9hfRHZcgS6parq/EsVLC6Cp1FNUvCRYZbfKlKJ1bq/Q=",
+    "lastModified": 1798742357,
     "submodules": true
   },
   "luciole": {
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "luciole",
-    "rev": "d664822f8de220b2b9262e0adf960dabed0460b1",
-    "narHash": "sha256-ce6qI5kSgEwhtVjfm6Hf9IRg2iPSXB5HSNiNTEXI/gY=",
-    "lastModified": 1798345921,
+    "rev": "1a7032aeb92eb0ea888326a8dac8c7ca4b32a839",
+    "narHash": "sha256-PLLaNhX4mtXdNgpSZ+y4q5UjIyvYwieFQmSo87pJEZ4=",
+    "lastModified": 1798734344,
     "public": true
   },
   "matugen": {
@@ -136,9 +146,9 @@
     "type": "github",
     "owner": "epireyn",
     "repo": "niri-flake",
-    "rev": "9d6aaee94afac8cff2ed61c1696a0c7dfa47ee8c",
-    "narHash": "sha256-07pa2vqDVq9VHvvN5iN5K4nupw5okQzNCty44DquZlo=",
-    "lastModified": 1798713980,
+    "rev": "c492034e8aaa6de594d457836699a2c9e12d9509",
+    "narHash": "sha256-yMP6RI1wW5hhgNTWz7V9TZGe8/F310gVo99X3yEdHmw=",
+    "lastModified": 1798742260,
     "public": true
   },
   "nix-flatpak": {

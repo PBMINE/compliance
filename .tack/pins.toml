@@ -155,3 +155,7 @@ group = "nix"
 url            = "gh:noctalia-dev/luciole/cachix"
 exclude_follow = ["nixpkgs"]
 group          = "desktop"
+
+[inputs.bedrockonlinux]
+url   = "gh:Wyze3306/BedrockOnLinux"
+group = "gaming"
