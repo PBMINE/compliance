@@ -104,6 +104,68 @@ PanelWindow {
                 Layout.fillWidth: true
             }
 
+            Rectangle {
+                id: keyboardindicator
+                property bool isHovered: kbMouse.containsMouse
+
+                readonly property string activeLayoutName: niri.keyboardLayouts.names[niri.keyboardLayouts.currentIndex] ?? ""
+
+                readonly property color invertedTextColor: {
+                    const bg = Qt.color(root.primaryColor);
+                    const luminance = 0.2126 * bg.r + 0.7152 * bg.g + 0.0722 * bg.b;
+                    return luminance > 0.5 ? "#000000" : "#ffffff";
+                }
+
+                color: keyboardindicator.isHovered ? root.primaryColor : "transparent"
+
+                Behavior on color {
+                    ColorAnimation {
+                        duration: 120
+                    }
+                }
+
+                Layout.fillHeight: true
+                Layout.rightMargin: 5
+                Layout.preferredWidth: height
+
+                radius: panel.radius * (height / panel.height)
+
+                Text {
+                    text: {
+                        const name = keyboardindicator.activeLayoutName;
+                        if (name === "")
+                            return "--";
+                        if (name.includes("English"))
+                            return "EN";
+                        if (name.includes("Thai"))
+                            return "TH";
+                        return name.slice(0, 2).toUpperCase();
+                    }
+                    color: keyboardindicator.isHovered ? keyboardindicator.invertedTextColor : root.foregroundColor
+                    anchors.centerIn: parent
+                    renderType: Text.NativeRendering
+
+                    Behavior on color {
+                        ColorAnimation {
+                            duration: 120
+                        }
+                    }
+
+                    font {
+                        family: root.fontFamily
+                        pixelSize: root.fontSize
+                    }
+                }
+
+                MouseArea {
+                    id: kbMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: niri.switchKeyboardLayoutNext()
+                }
+            }
+
             Item {
                 id: batteryIcon
 
