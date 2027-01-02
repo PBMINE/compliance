@@ -173,9 +173,9 @@
     "type": "github",
     "owner": "4evy",
     "repo": "nixcord",
-    "rev": "ae3edf921169e4314118805ed83074b764df1008",
-    "narHash": "sha256-pNXAhFjbvHDb+euLJSbRlMLFk9UCSwRy0T1D6N/lx6I=",
-    "lastModified": 1798852706,
+    "rev": "a82e38f63fb1ebc2a29d52e684e2d067eba56051",
+    "narHash": "sha256-MglyMa+CAHRo47EwOLTt2leeYeMtxOe5btCTDQ4A1TM=",
+    "lastModified": 1798875132,
     "public": true
   },
   "nixpkgs": {
@@ -209,9 +209,9 @@
     "type": "github",
     "owner": "QuadraHQ",
     "repo": "Quadra",
-    "rev": "fe1a577f05eb99f7dd901ed82209546645e2e267",
-    "narHash": "sha256-2vdGSHlkVG0lmXsCkST2+uFa0YGTv1q8zgJfHKGRFZQ=",
-    "lastModified": 1798779151,
+    "rev": "5f5fec838fa0716f04c47b4ecf1c97546a2343d4",
+    "narHash": "sha256-9j0pBWyEHQOCM9kaKw8Wmc62FaWksvy78jBOWOtI/fQ=",
+    "lastModified": 1798875108,
     "public": true
   },
   "quickshell": {
