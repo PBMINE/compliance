@@ -101,9 +101,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "iets",
-    "rev": "284b28d8919773ac3ec0fe2f87f7a7c4f3ce955f",
-    "narHash": "sha256-4IfzE64rPM2j3QbYBUE8qubRlE3QeAujQ7ub9fOmHc4=",
-    "lastModified": 1798803016,
+    "rev": "8bc5c3e7eda6b62fb2d6273cf0c65b8f87576f7c",
+    "narHash": "sha256-m/0tzW5MJQFjfnPTBS+jinSqMCq2BULMDqJzb+9zVCE=",
+    "lastModified": 1798897563,
     "public": true
   },
   "luau-lsp-latest": {
@@ -146,9 +146,9 @@
     "type": "github",
     "owner": "epireyn",
     "repo": "niri-flake",
-    "rev": "2e00095c0f38960c43a3e2bded5be9f926d55608",
-    "narHash": "sha256-IAvV1N4yXL7aA4wpoXi+OgVtSzh8+Ji1ttfK+SZo7Io=",
-    "lastModified": 1798841881,
+    "rev": "0771824902bfb71e4f96f9bee1b70ad0c890759f",
+    "narHash": "sha256-voEJ2QA1KPIZxofRu8vGBdiBpc3QmT8EEabTZA6lJd4=",
+    "lastModified": 1798898053,
     "public": true
   },
   "nix-flatpak": {
@@ -173,9 +173,9 @@
     "type": "github",
     "owner": "4evy",
     "repo": "nixcord",
-    "rev": "a82e38f63fb1ebc2a29d52e684e2d067eba56051",
-    "narHash": "sha256-MglyMa+CAHRo47EwOLTt2leeYeMtxOe5btCTDQ4A1TM=",
-    "lastModified": 1798875132,
+    "rev": "a3c47d5a4f5f94abd544ab853e0c58b2b27e5884",
+    "narHash": "sha256-EX+VFmD5UmrSaqgwvnC4Gb42BPPL9D5FEDyZHzvnbZQ=",
+    "lastModified": 1798902428,
     "public": true
   },
   "nixpkgs": {
@@ -209,9 +209,9 @@
     "type": "github",
     "owner": "QuadraHQ",
     "repo": "Quadra",
-    "rev": "5f5fec838fa0716f04c47b4ecf1c97546a2343d4",
-    "narHash": "sha256-9j0pBWyEHQOCM9kaKw8Wmc62FaWksvy78jBOWOtI/fQ=",
-    "lastModified": 1798875108,
+    "rev": "279a04cd5150e978eaecedaba301232894e2ebfb",
+    "narHash": "sha256-2OX/isVJigg1AHgr1hY76QgSDF5LaHvZGCewkaU3kBA=",
+    "lastModified": 1798876194,
     "public": true
   },
   "quickshell": {
