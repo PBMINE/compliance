@@ -26,9 +26,9 @@
     "type": "git",
     "url": "http://192.168.1.52/PBMINE/priv-modules",
     "ref": "HEAD",
-    "rev": "d8ae41832249e902836e89c4ae3472db020dd548",
-    "narHash": "sha256-HqcKuuzWd4sbMZYLKLVyATcXvmRdHMVwXFMrdWBlqqo=",
-    "lastModified": 1798283484
+    "rev": "459968b6e908d659824d4d6eb1882293e864d618",
+    "narHash": "sha256-tmjNEUM+QzP7qC3AmwGo5/s+dGFMsT8+w44mI+e3VVU=",
+    "lastModified": 1798880512
   },
   "bedrockonlinux": {
     "type": "github",
@@ -252,8 +252,8 @@
     "type": "git",
     "url": "http://192.168.1.52/PBMINE/priv-modules",
     "ref": "HEAD",
-    "rev": "d8ae41832249e902836e89c4ae3472db020dd548",
-    "narHash": "sha256-HqcKuuzWd4sbMZYLKLVyATcXvmRdHMVwXFMrdWBlqqo=",
-    "lastModified": 1798283484
+    "rev": "459968b6e908d659824d4d6eb1882293e864d618",
+    "narHash": "sha256-tmjNEUM+QzP7qC3AmwGo5/s+dGFMsT8+w44mI+e3VVU=",
+    "lastModified": 1798880512
   }
 }
