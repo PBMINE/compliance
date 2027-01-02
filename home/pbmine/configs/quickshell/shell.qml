@@ -166,6 +166,31 @@ PanelWindow {
                 }
             }
 
+            Text {
+                id: clock
+
+                text: Qt.formatDateTime(new Date(), "dddd hh:mm AP")
+                color: root.foregroundColor
+                renderType: Text.NativeRendering
+
+                Layout.rightMargin: 10
+
+                font {
+                    family: root.fontFamily
+                    pixelSize: root.fontSize
+                }
+
+                Timer {
+                    interval: 1000
+                    running: true
+                    repeat: true
+
+                    onTriggered: {
+                        clock.text = Qt.formatDateTime(new Date(), "dddd hh:mm AP");
+                    }
+                }
+            }
+
             Item {
                 id: batteryIcon
 
@@ -242,32 +267,6 @@ PanelWindow {
 
                     radius: panel.radius * (height / panel.height)
                     color: batteryIndicator.color
-                }
-            }
-
-            Text {
-                id: clock
-
-                text: Qt.formatDateTime(new Date(), "dddd hh:mm AP")
-                color: root.foregroundColor
-                renderType: Text.NativeRendering
-
-                Layout.rightMargin: 10
-                Layout.leftMargin: 10
-
-                font {
-                    family: root.fontFamily
-                    pixelSize: root.fontSize
-                }
-
-                Timer {
-                    interval: 1000
-                    running: true
-                    repeat: true
-
-                    onTriggered: {
-                        clock.text = Qt.formatDateTime(new Date(), "dddd hh:mm AP");
-                    }
                 }
             }
         }
