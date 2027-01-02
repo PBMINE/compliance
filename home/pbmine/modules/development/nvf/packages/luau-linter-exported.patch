@@ -1,0 +1,14 @@
+diff --git a/luau/Analysis/src/Linter.cpp b/luau/Analysis/src/Linter.cpp
+index aa1438d..a86974a 100644
+--- a/luau/Analysis/src/Linter.cpp
++++ b/luau/Analysis/src/Linter.cpp
+@@ -794,6 +794,9 @@ private:
+         if (local->name.value[0] == '_')
+             return;
+ 
++        if (local->isExported)
++            return;
++
+         if (info.function)
+             emitWarning(
+                 *context,
